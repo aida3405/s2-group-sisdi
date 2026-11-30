@@ -1,9 +1,19 @@
 import { Link } from 'react-router'
-import { useCart } from '../hooks/useCart.js'
+import { useMyOrders } from '../hooks/useMyOrders.js'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
+import OrderStatus from '../components/OrderStatus.jsx'
+import OrderActions from '../components/OrderActions.jsx'
 
 function OrdersPage() {
-  const { orders } = useCart()
+  const { orders, loading, error } = useMyOrders()
 
+  if(loading) return <Loading />
+  if(error) {
+    return (
+      <ErrorMessage message={error}
+      onRetry={() => window.location.reload()} />
+    )
+  }
   if (orders.length === 0) {
     return (
       <section>
@@ -23,9 +33,16 @@ function OrdersPage() {
               Pickup {order.pickupTime} · Mahallah {order.mahallah}
             </p>
             <p className="muted">
-              {order.lines.map((l) => `${l.qty}× ${l.item.name}`).join(', ')}
+              {order.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}
+            </p>
+            <p className="muted">
+              Place{''} {order.createdAt?.toDate
+              ? order.createdAt.toDate().toLocaleString('en-MY')
+              : 'just now'}
             </p>
             <p className="price">RM {order.total.toFixed(2)}</p>
+            <OrderStatus status={order.status} />
+            <OrderActions order={order} />
           </li>
         ))}
       </ul>

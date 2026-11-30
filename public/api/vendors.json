@@ -12,7 +12,6 @@
                 "description": "Coconut rice with sambal and anchovies", 
                 "price": 2.5,
                 "category": "Rice", 
-                "spiceLevel": 2, 
                 "available": true 
             },
             { 
@@ -20,8 +19,7 @@
                 "name": "Nasi Lemak Ayam", 
                 "description": "Cocunut rice with fried chicken and sambal", 
                 "price": 6,
-                "category": "Rice", 
-                "spiceLevel": 2, 
+                "category": "Rice",
                 "available": false 
             },
             { 
@@ -29,8 +27,7 @@
                 "name": "Nasi Lemak Telur", 
                 "description": "Coconut rice with fried egg and sambal", 
                 "price": 3.5, 
-                "category": "Rice", 
-                "spiceLevel": 1, 
+                "category": "Rice",
                 "available": true 
             },
             { 
@@ -38,8 +35,7 @@
                 "name": "Mee Goreng", 
                 "description": "Fried noodles with vegetables and meat", 
                 "price": 4, 
-                "category": "Noodles", 
-                "spiceLevel": 2, 
+                "category": "Noodles",
                 "available": true 
             },
             { 
@@ -47,8 +43,7 @@
                 "name": "Bihun Goreng", 
                 "description": "Fried bean thread noodles with vegetables", 
                 "price": 3.5, 
-                "category": "Noodles", 
-                "spiceLevel": 1, 
+                "category": "Noodles",
                 "available": false 
             },
             { 
@@ -56,8 +51,7 @@
                 "name": "Teh Tarik", 
                 "description": "Pulled tea with milk", 
                 "price": 2.5,
-                "category": "Drinks", 
-                "spiceLevel": 0, 
+                "category": "Drinks",
                 "available": true 
             },
             { 
@@ -65,8 +59,7 @@
                 "name": "Kopi O", 
                 "description": "Black coffee", 
                 "price": 2,
-                "category": "Drinks", 
-                "spiceLevel": 0, 
+                "category": "Drinks",
                 "available": true 
             },
             { 
@@ -74,8 +67,7 @@
                 "name": "Teh O Ais", 
                 "description": "Iced tea with water", 
                 "price": 2.5,
-                "category": "Drinks", 
-                "spiceLevel": 0, 
+                "category": "Drinks",
                 "available": false 
             }
         ]
