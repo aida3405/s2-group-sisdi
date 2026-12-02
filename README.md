@@ -4,6 +4,7 @@ Live: https://s2-group-ssdi.web.app
 ## Members
 | Matric  | Role       | Shop        | Feature | Branch          | Folder               |
 |---------|------------|-------------|---------|-----------------|----------------------|
+| 2419134 | Setup lead | Makan Pagi | Opening hours and sold out | feature-opening-soldout | src/features/opening-soldout |
 
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
