@@ -1,8 +1,14 @@
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
 import { useCart } from '../hooks/useCart.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { useFavourites } from '../hooks/useFavourites.js'
 
 function MenuItemCard({ item }) {
   const { addToCart } = useCart()
+  const { user } = useAuth()
+  const { isFavourite, handleToggleFavourite } = useFavourites()
+
+  const saved = isFavourite(item.id)
 
   return (
     <article className="card menu-card">
@@ -13,9 +19,22 @@ function MenuItemCard({ item }) {
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
-      <button className="btn" disabled={!item.available} onClick={() => addToCart(item)}>
-        {item.available ? 'Add to cart' : 'Sold out'}
-      </button>
+      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <button className="btn" disabled={!item.available} onClick={() => addToCart(item)}>
+          {item.available ? 'Add to cart' : 'Sold out'}
+        </button>
+        {user && (
+          <button
+            type="button"
+            className="btn"
+            aria-pressed={saved}
+            onClick={() => handleToggleFavourite(item)}
+            title={saved ? 'Remove from favourites' : 'Save to favourites'}
+          >
+            {saved ? '♥ Saved' : '♡ Favourite'}
+          </button>
+        )}
+      </div>
     </article>
   )
 }

@@ -15,6 +15,10 @@ service cloud.firestore {
             allow create: if isUser(uid) && request.resource.data.role == 'student';
             allow update: if isAdmin() || (isUser(uid) && request.resource.data.role == resource.data.role);
             allow delete: if isAdmin();
+            
+            match /favourites/{favId} {
+                allow read, write: if isUser(uid);
+            }
         }
 
         match /vendors/{vendorId} {
