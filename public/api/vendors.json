@@ -265,5 +265,86 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2416264-cake-izzmn",
+    "name": "Cake Izzmn",
+    "location": "Mahallah Maryam, Block D",
+    "openHours": "8:00 am - 11:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2416264-m1",
+        "name": "Chocolate Cake",
+        "description": "Rich dark chocolate layered sponge cake",
+        "price": 6.0,
+        "category": "Desserts",
+        "available": true
+      },
+      {
+        "id": "2416264-m2",
+        "name": "Burnt Cheesecake",
+        "description": "Creamy caramelized Basque burnt cheesecake",
+        "price": 7.0,
+        "category": "Desserts",
+        "available": true
+      },
+      {
+        "id": "2416264-m3",
+        "name": "Red Velvet Slice",
+        "description": "Classic red velvet cake with cream cheese frosting",
+        "price": 6.5,
+        "category": "Desserts",
+        "available": true
+      },
+      {
+        "id": "2416264-m4",
+        "name": "Fruit Tartlet",
+        "description": "Crisp pastry shell filled with custard and fresh fruits",
+        "price": 5.0,
+        "category": "Desserts",
+        "available": true
+      },
+      {
+        "id": "2416264-m5",
+        "name": "Iced Caramel Macchiato",
+        "description": "Chilled espresso with milk and caramel drizzle",
+        "price": 8.0,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2416264-m6",
+        "name": "Matcha Latte",
+        "description": "Whisked ceremonial matcha with fresh milk",
+        "price": 8.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2416264-m7",
+        "name": "Peach Lemon Tea",
+        "description": "Refreshing iced black tea with peach and lemon",
+        "price": 6.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2416264-m8",
+        "name": "Butter Croissant",
+        "description": "Flaky golden French butter croissant",
+        "price": 4.5,
+        "category": "Pastries",
+        "available": true
+      },
+      {
+        "id": "2416264-m9",
+        "name": "Garlic Cream Cheese Bun",
+        "description": "Soft bun filled with sweet cream cheese and garlic butter",
+        "price": 5.5,
+        "category": "Pastries",
+        "available": true
+      }
+    ]
   }
 ]
