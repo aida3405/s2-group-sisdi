@@ -346,5 +346,94 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2418900-sobby-restaurant",
+    "name": "Sobby JK Cafe",
+    "location": "Mahallah Ruqayyah, Block A",
+    "openHours": "8:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2418900-m1",
+        "name": "Sparkling Honey Lemon Ade",
+        "description": "Sparkling drink with honey and lemon",
+        "price": 3.5,
+        "category": "Drinks",
+        "popular": true,
+        "available": true,
+        "keywords": ["sparkling", "honey", "lemon", "ade"]
+      },
+      {
+        "id": "2418900-m2",
+        "name": "Sparkling Tomato Basil Ade",
+        "description": "Sparkling drink with cherry tomato and basil",
+        "price": 4.0,
+        "category": "Drinks",
+        "popular": false,
+        "available": true,
+        "keywords": ["sparkling", "tomato", "basil", "ade"]
+      },
+      {
+        "id": "2418900-m3",
+        "name": "Sparkling Green Grape Ade",
+        "description": "Sparkling drink with green grapes ade",
+        "price": 3.5,
+        "category": "Drinks",
+        "popular": true,
+        "available": true,
+        "keywords": ["sparkling", "green", "grape", "ade"]
+      },
+      {
+        "id": "2418900-m4",
+        "name": "Spicy Kimchi Fried Rice",
+        "description": "Fried rice with kimchi and sunny side up egg",
+        "price": 7.0,
+        "category": "Rice",
+        "popular": true,
+        "available": true,
+        "keywords": ["spicy", "kimchi", "fried", "rice"]
+      },
+      {
+        "id": "2418900-m5",
+        "name": "Korean Spicy Beef Stew with Rice",
+        "description": "Spicy beef stew served with rice",
+        "price": 12.0,
+        "category": "Rice",
+        "popular": true,
+        "available": true,
+        "keywords": ["korean", "spicy", "beef", "stew", "with", "rice"]
+      },
+      {
+        "id": "2418900-m6",
+        "name": "Japanese Chicken Katsu Curry Rice",
+        "description": "Rice with Japanese chicken katsu and curry sauce",
+        "price": 12.0,
+        "category": "Rice",
+        "popular": false,
+        "available": true,
+        "keywords": ["japanese", "chicken", "katsu", "curry", "rice"]
+      },
+      {
+        "id": "2418900-m7",
+        "name": "Osaka Style Okonomiyaki",
+        "description": "Japanese savory pancake with cabbage and seafood/meat",
+        "price": 8.0,
+        "category": "Pancakes",
+        "popular": true,
+        "available": true,
+        "keywords": ["osaka", "style", "okonomiyaki"]
+      },
+      {
+        "id": "2418900-m8",
+        "name": "Hiroshima Style Okonomiyaki",
+        "description": "Japanese savory pancake with cabbage, seafood/meat, and noodles",
+        "price": 10.0,
+        "category": "Pancakes",
+        "popular": false,
+        "available": true,
+        "keywords": ["hiroshima", "style", "okonomiyaki"]
+      }
+    ]
   }
 ]
