@@ -4,6 +4,7 @@ Live: https://s2-group-ssdi.web.app
 ## Members
 | Matric  | Role       | Shop        | Feature | Branch          | Folder               |
 |---------|------------|-------------|---------|-----------------|----------------------|
+| 2414362 |Member|Ruang Café| Allergen and Halal Info |shop-2414362, feature-allergen-halal| src/features/allergen-halal|
 
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
