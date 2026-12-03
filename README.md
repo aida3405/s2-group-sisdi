@@ -1,33 +1,41 @@
 # s2-group-sisdi · Section 1 · Group SSDI
-Live: https://s2-group-ssdi.web.app 
+
+Live: https://s2-group-ssdi.web.app
 
 ## Members
-| Matric  | Role       | Shop        | Feature | Branch          | Folder               |
-|---------|------------|-------------|---------|-----------------|----------------------|
+
+| Matric | Role | Shop | Feature | Branch | Folder |
+| 2419452 | Member | Campus Bites | Queue Estimator | shop-2419452, feature-queue-estimator | src/features/queue-estimator |
 | 2414362 |Member|Ruang Café| Allergen and Halal Info |shop-2414362, feature-allergen-halal| src/features/allergen-halal|
 
 ## Features
+
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
-|---------|----------------------------------|----------------|----------------|------------------|
+| ------- | -------------------------------- | -------------- | -------------- | ---------------- |
 
 ## Run it
+
 1. git clone <repo URL> && cd s1-team-rahmah
 2. npm install
-3. Create .env.local with the VITE_FIREBASE_* keys (from the group chat, never on GitHub)
+3. Create .env.local with the VITE*FIREBASE*\* keys (from the group chat, never on GitHub)
 4. npm run dev
 
 ## Test accounts (for the demo; passwords shared privately)
-| Role    | Email                   |
-|---------|-------------------------|
+
+| Role | Email |
+| ---- | ----- |
 
 ## Tech
+
 React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox)
 
 ## Releases
-- 
-- 
+
+-
+-
 
 ## AI use
+
 See AI_USAGE.md (each member logs their own entries under their matric).
 
 <!-- Rules: every member's matric must be in the Members table (the status check reads it).

@@ -17,7 +17,7 @@
       {
         "id": "2419134-m2",
         "name": "Nasi Lemak Ayam",
-        "description": "Cocunut rice with fried chicken and sambal",
+        "description": "Coconut rice with fried chicken and sambal",
         "price": 6,
         "category": "Rice",
         "available": false
@@ -71,7 +71,88 @@
         "available": false
       }
     ]
-    },
+  },
+  {
+    "id": "2419452-Nurfarisha-cafe",
+    "name": "Nurfarisha Cafe",
+    "location": "Mahallah Hafsah, Ground Floor",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2419452-m1",
+        "name": "Nasi Lemak Ayam Goreng",
+        "description": "Fried chicken with sambal and rice",
+        "price": 5.5,
+        "category": "Rice",
+        "available": true,
+        "popularity": 95
+      },
+      {
+        "id": "2419452-m2",
+        "name": "Fried Rice",
+        "description": "Fried rice with vegetables",
+        "price": 6.5,
+        "category": "Rice",
+        "available": true,
+        "popularity": 85
+      },
+      {
+        "id": "2419452-m3",
+        "name": "Chicken Burger",
+        "description": "Juicy chicken burger with lettuce and tomato",
+        "price": 4.5,
+        "category": "Burgers",
+        "available": false,
+        "popularity": 75
+      },
+      {
+        "id": "2419452-m4",
+        "name": "French Fries",
+        "description": "Crispy fried potatoes",
+        "price": 4.0,
+        "category": "Snacks",
+        "available": true,
+        "popularity": 80
+      },
+      {
+        "id": "2419452-m5",
+        "name": "Chicken Nuggets",
+        "description": "Crispy chicken pieces",
+        "price": 2.0,
+        "category": "Snacks",
+        "available": false,
+        "popularity": 60
+      },
+      {
+        "id": "2419452-m6",
+        "name": "Teh tarik",
+        "description": "Sweetened tea with milk",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true,
+        "popularity": 70
+      },
+      {
+        "id": "2419452-m7",
+        "name": "Iced Neslo",
+        "description": "Iced milo and coffee with milk",
+        "price": 3.5,
+        "category": "Drinks",
+        "available": true,
+        "popularity": 85
+      },
+      {
+        "id": "2419452-m8",
+        "name": "Chocolate Cake",
+        "description": "Rich chocolate cake",
+        "price": 4.5,
+        "category": "Desserts",
+        "available": false,
+        "popularity": 65
+      }
+    ]
+  },
   {
     "id": "2414362-Ruang-Cafe",
     "name": "Ruang Café",
@@ -79,7 +160,7 @@
     "openHours": "8:00 am - 10:00 pm",
     "isOpen": true,
     "menu": [
-    {
+      {
         "id": "2414362-m1",
         "name": "Iced Matcha Latte",
         "description": "Smooth Japanese matcha with creamy milk.",
