@@ -3,7 +3,6 @@
 Live: https://s2-group-ssdi.web.app
 
 ## Members
-
 | Matric  | Role   | Shop          | Feature                 | Branch                                | Folder                       |
 | ------- | ------ | ------------- | ----------------------- | ------------------------------------- | ---------------------------- |
 | 2419134 | Setup Leader | Makan Pagi  | Opening Hours and sold out         | shop-2419134, feature-opening-soldout | src/features/opening-soldout |
