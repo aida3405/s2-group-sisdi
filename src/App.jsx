@@ -15,6 +15,7 @@ import DashboardPage from './pages/DashboardPage.jsx'
 import AdminPage from './pages/AdminPage.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
 import SeedPage from './pages/SeedPage.jsx'
+import FavouritesPage from './pages/FavouritesPage.jsx'
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="favourites" element={<FavouritesPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
               <Route element={<RoleRoute roles={['vendor']} /> }>
