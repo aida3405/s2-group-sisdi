@@ -3,9 +3,9 @@
 Live: https://s2-group-ssdi.web.app
 
 ## Members
-
 | Matric  | Role   | Shop          | Feature                 | Branch                                | Folder                       |
 | ------- | ------ | ------------- | ----------------------- | ------------------------------------- | ---------------------------- |
+| 2419134 | Setup lead | Makan Pagi | Opening hours and sold out | feature-opening-soldout | src/features/opening-soldout |
 | 2419452 | Member | Campus Bites  | Queue Estimator         | shop-2419452, feature-queue-estimator | src/features/queue-estimator |
 | 2414362 | Member | Ruang Café    | Allergen and Halal Info | shop-2414362, feature-allergen-halal  | src/features/allergen-halal  |
 | 2418900 | Member | Sobby JK Cafe | Rating and Review       | shop-2418900, feature-rating-review   | src/features/rating-review   |
