@@ -5,7 +5,17 @@ function AllergenBadges({ item }) {
   return (
     <div className="menu-badges">
       {/* Halal status badge */}
-      {item.halal && <span className="badge badge-halal">Halal</span>}
+      {item.halal === true && (
+        <span className="badge badge-halal">Halal Verified</span>
+      )}
+
+      {item.halal === false && (
+        <span className="badge badge-not-halal">Not Halal</span>
+      )}
+
+      {item.halal == null && (
+        <span className="badge badge-unverified">Not Verified</span>
+      )}
 
       {/* Allergen badges */}
       {item.allergens?.map((allergen) => (

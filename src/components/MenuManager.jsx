@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToMenu, addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
+import AllergenForm from '../features/allergen-halal/AllergenForm.jsx'
 
 const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: '' }
 
@@ -8,6 +9,7 @@ function MenuManager({ vendorId }) {
     const { data: menu } = useSubscription(subscribeToMenu, [vendorId], []) //3 to pass as argument to subscribeToMenu in vendors.js
     const [values, setValues] = useState(EMPTY)
     const [error, setError] = useState('')
+    const [allergenInfo, setAllergenInfo] = useState({halal: null,allergens: [],})
     const handleChange = (e) => setValues((prev) => ({ ...prev, [e.target.name]: e.target.value}))
 
     async function handleAdd(e) {
@@ -16,7 +18,7 @@ function MenuManager({ vendorId }) {
         if (!values.name.trim() || !(price > 0))
             return setError('Name and a price above 0 are required.')
         setError('')
-        try { await addMenuItem(vendorId, { ...values, name: values.name.trim(), price, }); setValues(EMPTY) }
+        try { await addMenuItem(vendorId, { ...values, name: values.name.trim(), price, ...allergenInfo }); setValues(EMPTY) }
         catch(err) { setError(err.message) }
     }
     
@@ -43,6 +45,8 @@ function MenuManager({ vendorId }) {
                         type={f === 'price' ? 'number' : 'text'} value={values[f]}
                         onChange={handleChange} />
                 ))}
+                {/* Feature: Allergen and Halal Information */}
+                <AllergenForm onChange={setAllergenInfo} />
                 {error && <p className="field-error" role="alert">{error}</p>}
                 <button type="submit" className="btn">Add item</button>
             </form>

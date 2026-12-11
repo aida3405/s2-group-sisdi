@@ -64,7 +64,7 @@ export async function addMenuItem(vendorId, item) {
 }
 
 export const setItemAvailable = (vendorId, itemId, available) =>
-    updateDoc(doc(db, 'vendors', vendorId, 'menu', itemId), { available })
+    updateDoc(doc(db, 'vendors', vendorId, 'menu', itemId), { available }, {halal: item.halal ?? null}, {allergens: item.allergens ?? []} )
 
 export const deleteMenuItem = (vendorId, itemId, available) =>
     deleteDoc(doc(db, 'vendors', vendorId, 'menu', itemId))
