@@ -1,20 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
-import { useAuth } from '../hooks/useAuth.js'
+import AllergenHalalFilter from '../features/allergen-halal/AllergenHalalFilter.jsx'
 
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams()
   const { vendor, menu, loading, error } = useVendor(id)
+  const [selectedAllergens, setSelectedAllergens] = useState([])
 
   if (loading) return <Loading />
   if (error) {
     return <ErrorMessage message={error} onRetry={() =>
-      window.Location.reload()} />
+      window.location.reload()} />
   }
 
   if (!vendor) {
@@ -32,12 +33,23 @@ function VendorPage() {
     vendorOwnerUid: vendor.ownerUid ?? null
   }))
 
+  const filteredItems = items.filter((item) =>
+  !item.allergens?.some((allergen) =>
+    selectedAllergens.includes(allergen)
+  )
+)
+
   return (
     <section>
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
-      <MenuList items={items} />
+      <AllergenHalalFilter
+        selectedAllergens={selectedAllergens}
+        onChange={setSelectedAllergens}
+      />
+
+      <MenuList items={filteredItems} />
     </section>
   )
 }

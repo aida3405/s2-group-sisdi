@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 
-const ALLERGEN_OPTIONS = [
+export const ALLERGEN_OPTIONS = [
   "Gluten",
   "Milk",
   "Eggs",

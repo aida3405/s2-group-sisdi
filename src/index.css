@@ -161,3 +161,12 @@ a.card:hover { border-color: var(--green-light); }
 
 .edit-allergen-btn { padding: 0; border: none; background: none; color: var(--muted); font-size: 12px; font-weight: 500; cursor: pointer;}
 .edit-allergen-btn:hover { color: var(--green); text-decoration: underline; }
+
+/* 2414362 - Allergen Filter */
+.allergen-filter { margin: 16px 0; }
+.allergen-filter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+.allergen-filter-badge { border: none; cursor: pointer; background: #e5e7eb; color: #374151; transition: background-color 0.2s ease; }
+.allergen-filter-badge:hover { background: #d1d5db; }
+.allergen-filter-badge.allergen-filter-selected { background: #fef3c7; color: #92400e; }
+.allergen-filter-heading button { padding: 0; border: none; background: none; color: var(--muted); font-size: 12px; cursor: pointer; }
+.allergen-filter-heading button:hover { color: var(--green); text-decoration: underline; }
