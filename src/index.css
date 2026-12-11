@@ -122,3 +122,9 @@ a.card:hover { border-color: var(--green-light); }
 .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-top: 1rem; align-items: start; }
 @media (max-width: 720px) { .dash-grid { grid-template-columns: 1fr; } }
 .photo { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; }
+
+/*2414362 - Halal and Allergen Badges*/
+.menu-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-halal { background-color: #dcfce7; color: #166534; }
+.badge-allergen { background-color: #fef3c7; color: #92400e }
