@@ -20,12 +20,16 @@ const ALLERGEN_OPTIONS = [
   "Sulphites",
 ];
 
-function AllergenForm({ onChange }) {
-  const [halal, setHalal] = useState("");
-  const [allergens, setAllergens] = useState([]);
+function AllergenHalalForm({ onChange, initialValue, showHalal = true }) {
+  const [halal, setHalal] = useState(
+    initialValue?.halal == null ? "" : String(initialValue.halal),
+  );
+
+  const [allergens, setAllergens] = useState(initialValue?.allergens ?? []);
 
   const handleHalalChange = (value) => {
     setHalal(value);
+
     onChange({
       halal: value === "" ? null : value === "true",
       allergens,
@@ -38,6 +42,7 @@ function AllergenForm({ onChange }) {
       : [...allergens, allergen];
 
     setAllergens(updated);
+
     onChange({
       halal: halal === "" ? null : halal === "true",
       allergens: updated,
@@ -46,19 +51,25 @@ function AllergenForm({ onChange }) {
 
   return (
     <div className="allergen-form">
-      <label htmlFor="halal-status">Halal status</label>
-      <select
-        id="halal-status"
-        value={halal}
-        onChange={(e) => handleHalalChange(e.target.value)}
-      >
-        <option value="">Not verified</option>
-        <option value="true">Halal verified</option>
-        <option value="false">Not halal</option>
-      </select>
+      {showHalal && (
+        <>
+          <label htmlFor="halal-status">Halal status</label>
+
+          <select
+            id="halal-status"
+            value={halal}
+            onChange={(e) => handleHalalChange(e.target.value)}
+          >
+            <option value="">Not verified</option>
+            <option value="true">Halal</option>
+            <option value="false">Not halal</option>
+          </select>
+        </>
+      )}
 
       <fieldset>
         <legend>Allergens</legend>
+
         {ALLERGEN_OPTIONS.map((allergen) => (
           <label key={allergen}>
             <input
@@ -74,4 +85,4 @@ function AllergenForm({ onChange }) {
   );
 }
 
-export default AllergenForm;
+export default AllergenHalalForm;

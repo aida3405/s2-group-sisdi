@@ -63,8 +63,22 @@ export async function addMenuItem(vendorId, item) {
     await setDoc(ref, { ...item, photoUrl: item.photoUrl || null, available: true })
 }
 
+// Update halal status for an existing menu item
+export const updateMenuItemHalal = (vendorId, itemId, halal) =>
+    updateDoc(
+        doc(db, 'vendors', vendorId, 'menu', itemId),
+        { halal }
+    )
+
+// Update allergen information for an existing menu item
+export const updateMenuItemAllergens = (vendorId, itemId, allergens) =>
+    updateDoc(
+        doc(db, 'vendors', vendorId, 'menu', itemId),
+        { allergens }
+    )
+
 export const setItemAvailable = (vendorId, itemId, available) =>
-    updateDoc(doc(db, 'vendors', vendorId, 'menu', itemId), { available }, {halal: item.halal ?? null}, {allergens: item.allergens ?? []} )
+    updateDoc(doc(db, 'vendors', vendorId, 'menu', itemId), { available })
 
 export const deleteMenuItem = (vendorId, itemId, available) =>
     deleteDoc(doc(db, 'vendors', vendorId, 'menu', itemId))

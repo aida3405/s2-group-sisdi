@@ -1,12 +1,12 @@
-// Feature: Allergen and Halal Information
+// Feature: Allergen and Halal Information (Display badges)
 // Owner: 2414362
 
-function AllergenBadges({ item }) {
+function AllergenHalalBadges({ item }) {
   return (
     <div className="menu-badges">
       {/* Halal status badge */}
       {item.halal === true && (
-        <span className="badge badge-halal">Halal Verified</span>
+        <span className="badge badge-halal">Halal</span>
       )}
 
       {item.halal === false && (
@@ -27,4 +27,4 @@ function AllergenBadges({ item }) {
   );
 }
 
-export default AllergenBadges;
+export default AllergenHalalBadges;
