@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
@@ -10,7 +10,17 @@ import AllergenHalalFilter from '../features/allergen-halal/AllergenHalalFilter.
 function VendorPage() {
   const { id } = useParams()
   const { vendor, menu, loading, error } = useVendor(id)
-  const [selectedAllergens, setSelectedAllergens] = useState([])
+  const [selectedAllergens, setSelectedAllergens] = useState(() => {
+    const saved = localStorage.getItem('selectedAllergens')
+    return saved ? JSON.parse(saved) : []
+  })
+
+  useEffect(() => {
+    localStorage.setItem(
+      'selectedAllergens',
+      JSON.stringify(selectedAllergens)
+    )
+  }, [selectedAllergens])
 
   if (loading) return <Loading />
   if (error) {
