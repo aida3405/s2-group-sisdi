@@ -12,7 +12,9 @@
         "description": "Coconut rice with sambal and anchovies",
         "price": 2.5,
         "category": "Rice",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Peanuts"]
       },
       {
         "id": "2419134-m2",
@@ -20,7 +22,9 @@
         "description": "Coconut rice with fried chicken and sambal",
         "price": 6,
         "category": "Rice",
-        "available": false
+        "available": false,
+        "halal": null,
+        "allergens": ["Peanuts"]
       },
       {
         "id": "2419134-m3",
@@ -28,7 +32,9 @@
         "description": "Coconut rice with fried egg and sambal",
         "price": 3.5,
         "category": "Rice",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": [ "Peanuts", "Eggs"]
       },
       {
         "id": "2419134-m4",
@@ -36,7 +42,9 @@
         "description": "Fried noodles with vegetables and meat",
         "price": 4,
         "category": "Noodles",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": [ "Gluten", "Eggs"]
       },
       {
         "id": "2419134-m5",
@@ -44,7 +52,9 @@
         "description": "Fried bean thread noodles with vegetables",
         "price": 3.5,
         "category": "Noodles",
-        "available": false
+        "available": false,
+        "halal": null,
+        "allergens": [ "Gluten", "Eggs"]
       },
       {
         "id": "2419134-m6",
@@ -52,7 +62,9 @@
         "description": "Pulled tea with milk",
         "price": 2.5,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": [ "Milk"]
       },
       {
         "id": "2419134-m7",
@@ -60,7 +72,9 @@
         "description": "Black coffee",
         "price": 2,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": []
       },
       {
         "id": "2419134-m8",
@@ -68,7 +82,9 @@
         "description": "Iced tea with water",
         "price": 2.5,
         "category": "Drinks",
-        "available": false
+        "available": false,
+        "halal": null,
+        "allergens": []
       }
     ]
   },
@@ -86,7 +102,9 @@
         "price": 5.5,
         "category": "Rice",
         "available": true,
-        "popularity": 95
+        "popularity": 95,
+        "halal": null,
+        "allergens": ["Peanuts"]
       },
       {
         "id": "2419452-m2",
@@ -95,7 +113,9 @@
         "price": 6.5,
         "category": "Rice",
         "available": true,
-        "popularity": 85
+        "popularity": 85,
+        "halal": null,
+        "allergens": ["Eggs"]
       },
       {
         "id": "2419452-m3",
@@ -104,7 +124,9 @@
         "price": 4.5,
         "category": "Burgers",
         "available": false,
-        "popularity": 75
+        "popularity": 75,
+        "halal": null,
+        "allergens": ["Gluten", "Eggs"]
       },
       {
         "id": "2419452-m4",
@@ -113,7 +135,9 @@
         "price": 4.0,
         "category": "Snacks",
         "available": true,
-        "popularity": 80
+        "popularity": 80,
+        "halal": null,
+        "allergens": []
       },
       {
         "id": "2419452-m5",
@@ -122,7 +146,9 @@
         "price": 2.0,
         "category": "Snacks",
         "available": false,
-        "popularity": 60
+        "popularity": 60,
+        "halal": null,
+        "allergens": ["Gluten"]
       },
       {
         "id": "2419452-m6",
@@ -131,7 +157,9 @@
         "price": 2.5,
         "category": "Drinks",
         "available": true,
-        "popularity": 70
+        "popularity": 70,
+        "halal": null,
+        "allergens": ["Milk"]
       },
       {
         "id": "2419452-m7",
@@ -140,7 +168,9 @@
         "price": 3.5,
         "category": "Drinks",
         "available": true,
-        "popularity": 85
+        "popularity": 85,
+        "halal": null,
+        "allergens": ["Milk"]
       },
       {
         "id": "2419452-m8",
@@ -149,7 +179,9 @@
         "price": 4.5,
         "category": "Desserts",
         "available": false,
-        "popularity": 65
+        "popularity": 65,
+        "halal": null,
+        "allergens": ["Gluten", "Eggs", "Milk"]
       }
     ]
   },
@@ -166,7 +198,9 @@
         "description": "Smooth Japanese matcha with creamy milk.",
         "price": 8.0,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Milk"]
       },
       {
         "id": "2414362-m2",
@@ -174,7 +208,9 @@
         "description": "Sweet strawberry layered with earthy matcha.",
         "price": 10.5,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Milk"]
       },
       {
         "id": "2414362-m3",
@@ -182,7 +218,9 @@
         "description": "Espresso with silky, sweetened milk.",
         "price": 8.0,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Milk"]
       },
       {
         "id": "2414362-m4",
@@ -190,7 +228,9 @@
         "description": "Rich chocolate blended with creamy milk",
         "price": 7.0,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Milk"]
       },
       {
         "id": "2414362-m5",
@@ -198,7 +238,9 @@
         "description": "Light, fruity and refreshing.",
         "price": 4.0,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": []
       },
       {
         "id": "2414362-m6",
@@ -206,7 +248,9 @@
         "description": "Grilled chicken, rice and savoury teriyaki sauce.",
         "price": 10.5,
         "category": "Cafe Mains",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Gluten"]
       },
       {
         "id": "2414362-m7",
@@ -214,7 +258,9 @@
         "description": "Crispy chicken patty served on a toasted bun with lettuce and tomato.",
         "price": 10.0,
         "category": "Cafe Mains",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Gluten", "Eggs", "Milk"]
       },
       {
         "id": "2414362-m8",
@@ -222,217 +268,253 @@
         "description": "A traditional Italian dish with garlic, olive oil and chicken.",
         "price": 11.0,
         "category": "Cafe Mains",
-        "available": false
+        "available": false,
+        "halal": null,
+        "allergens": ["Gluten", "Prawns & Shrimp"]
       },
-      {
+            {
         "id": "2414362-m9",
         "name": "Creamy Chicken Pasta",
-        "description": "Creamy sauce, tender chicken and herbs.",
-        "price": 12.0,
+        "description": "Creamy sauce with chicken and herbs",
+        "price": 12,
         "category": "Cafe Mains",
-        "available": false
+        "available": false,
+        "halal": null,
+        "allergens": ["Gluten", "Milk"]
       },
       {
         "id": "2414362-m10",
         "name": "Butter Croissant",
-        "description": "Flaky, buttery and freshly baked style.",
+        "description": "Flaky and buttery croissant",
         "price": 4.5,
         "category": "Sweet Treats",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Gluten", "Milk", "Eggs"]
       },
       {
         "id": "2414362-m11",
         "name": "Matcha Cookies",
-        "description": "Buttery cookies with a gentle matcha flavour.",
-        "price": 5.0,
+        "description": "Buttery matcha cookies",
+        "price": 5,
         "category": "Sweet Treats",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Gluten", "Milk", "Eggs"]
       },
       {
         "id": "2414362-m12",
         "name": "Basque Cheesecake",
-        "description": "Creamy cheesecake with a caramelised top.",
-        "price": 6.0,
+        "description": "Basque cheesecake",
+        "price": 6,
         "category": "Sweet Treats",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Milk", "Eggs"]
       },
       {
         "id": "2414362-m13",
         "name": "Matchamisu",
-        "description": "Creamy layered dessert with a matcha finish.",
-        "price": 10.0,
+        "description": "Layered matcha dessert",
+        "price": 10,
         "category": "Sweet Treats",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Milk", "Eggs", "Gluten"]
       }
     ]
   },
   {
     "id": "2416264-cake-izzmn",
     "name": "Cake Izzmn",
-    "location": "Mahallah Maryam, Block D",
-    "openHours": "8:00 am - 11:00 pm",
-    "isOpen": true,
+    "location": "Mahallah Maryam Block D",
+    "openHours": "8am-11pm",
     "menu": [
       {
         "id": "2416264-m1",
         "name": "Chocolate Cake",
-        "description": "Rich dark chocolate layered sponge cake",
-        "price": 6.0,
+        "description": "Dark chocolate layered sponge",
+        "price": 6,
         "category": "Desserts",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Gluten", "Eggs", "Milk", "Soy"]
       },
       {
         "id": "2416264-m2",
         "name": "Burnt Cheesecake",
-        "description": "Creamy caramelized Basque burnt cheesecake",
-        "price": 7.0,
+        "description": "Burnt cheesecake",
+        "price": 7,
         "category": "Desserts",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Milk", "Eggs"]
       },
       {
         "id": "2416264-m3",
         "name": "Red Velvet Slice",
-        "description": "Classic red velvet cake with cream cheese frosting",
+        "description": "Red velvet cake with cream cheese frosting",
         "price": 6.5,
         "category": "Desserts",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Gluten", "Eggs", "Milk"]
       },
       {
         "id": "2416264-m4",
         "name": "Fruit Tartlet",
-        "description": "Crisp pastry shell filled with custard and fresh fruits",
-        "price": 5.0,
+        "description": "Pastry shell with custard and fruit",
+        "price": 5,
         "category": "Desserts",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Gluten", "Milk", "Eggs"]
       },
       {
         "id": "2416264-m5",
         "name": "Iced Caramel Macchiato",
-        "description": "Chilled espresso with milk and caramel drizzle",
-        "price": 8.0,
+        "description": "Espresso, milk and caramel",
+        "price": 8,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Milk"]
       },
       {
         "id": "2416264-m6",
         "name": "Matcha Latte",
-        "description": "Whisked ceremonial matcha with fresh milk",
+        "description": "Matcha with milk",
         "price": 8.5,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Milk"]
       },
       {
         "id": "2416264-m7",
         "name": "Peach Lemon Tea",
-        "description": "Refreshing iced black tea with peach and lemon",
+        "description": "Black tea, peach and lemon",
         "price": 6.5,
         "category": "Drinks",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": []
       },
       {
         "id": "2416264-m8",
         "name": "Butter Croissant",
-        "description": "Flaky golden French butter croissant",
+        "description": "Butter croissant",
         "price": 4.5,
         "category": "Pastries",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Gluten", "Milk", "Eggs"]
       },
       {
         "id": "2416264-m9",
         "name": "Garlic Cream Cheese Bun",
-        "description": "Soft bun filled with sweet cream cheese and garlic butter",
+        "description": "Bun with cream cheese and garlic butter",
         "price": 5.5,
         "category": "Pastries",
-        "available": true
+        "available": true,
+        "halal": null,
+        "allergens": ["Gluten", "Milk", "Eggs"]
       }
     ]
   },
   {
     "id": "2418900-sobby-restaurant",
     "name": "Sobby JK Cafe",
-    "location": "Mahallah Ruqayyah, Block A",
-    "openHours": "8:00 am - 10:00 pm",
-    "isOpen": true,
+    "location": "Mahallah Ruqayyah Block A",
+    "openHours": "8am-10pm",
     "menu": [
       {
         "id": "2418900-m1",
         "name": "Sparkling Honey Lemon Ade",
-        "description": "Sparkling drink with honey and lemon",
+        "description": "Honey and lemon",
         "price": 3.5,
         "category": "Drinks",
         "popular": true,
         "available": true,
-        "keywords": ["sparkling", "honey", "lemon", "ade"]
+        "halal": null,
+        "allergens": []
       },
       {
         "id": "2418900-m2",
         "name": "Sparkling Tomato Basil Ade",
-        "description": "Sparkling drink with cherry tomato and basil",
-        "price": 4.0,
+        "description": "Tomato and basil",
+        "price": 4,
         "category": "Drinks",
         "popular": false,
         "available": true,
-        "keywords": ["sparkling", "tomato", "basil", "ade"]
+        "halal": null,
+        "allergens": []
       },
       {
         "id": "2418900-m3",
         "name": "Sparkling Green Grape Ade",
-        "description": "Sparkling drink with green grapes ade",
+        "description": "Green grape",
         "price": 3.5,
         "category": "Drinks",
         "popular": true,
         "available": true,
-        "keywords": ["sparkling", "green", "grape", "ade"]
+        "halal": null,
+        "allergens": []
       },
       {
         "id": "2418900-m4",
         "name": "Spicy Kimchi Fried Rice",
-        "description": "Fried rice with kimchi and sunny side up egg",
-        "price": 7.0,
+        "description": "Kimchi and sunny side up egg",
+        "price": 7,
         "category": "Rice",
         "popular": true,
         "available": true,
-        "keywords": ["spicy", "kimchi", "fried", "rice"]
+        "halal": null,
+        "allergens": ["Eggs"]
       },
       {
         "id": "2418900-m5",
         "name": "Korean Spicy Beef Stew with Rice",
-        "description": "Spicy beef stew served with rice",
-        "price": 12.0,
+        "description": "Korean spicy beef stew with rice",
+        "price": 12,
         "category": "Rice",
         "popular": true,
         "available": true,
-        "keywords": ["korean", "spicy", "beef", "stew", "with", "rice"]
+        "halal": null,
+        "allergens": []
       },
       {
         "id": "2418900-m6",
         "name": "Japanese Chicken Katsu Curry Rice",
-        "description": "Rice with Japanese chicken katsu and curry sauce",
-        "price": 12.0,
+        "description": "Chicken katsu with curry and rice",
+        "price": 12,
         "category": "Rice",
         "popular": false,
         "available": true,
-        "keywords": ["japanese", "chicken", "katsu", "curry", "rice"]
+        "halal": null,
+        "allergens": ["Gluten", "Eggs"]
       },
       {
         "id": "2418900-m7",
         "name": "Osaka Style Okonomiyaki",
-        "description": "Japanese savory pancake with cabbage and seafood/meat",
-        "price": 8.0,
+        "description": "Cabbage and seafood/meat",
+        "price": 8,
         "category": "Pancakes",
         "popular": true,
         "available": true,
-        "keywords": ["osaka", "style", "okonomiyaki"]
+        "halal": null,
+        "allergens": ["Gluten", "Eggs", "Fish", "Prawns & Shrimp"]
       },
       {
         "id": "2418900-m8",
         "name": "Hiroshima Style Okonomiyaki",
-        "description": "Japanese savory pancake with cabbage, seafood/meat, and noodles",
-        "price": 10.0,
+        "description": "Cabbage, seafood/meat and noodles",
+        "price": 10,
         "category": "Pancakes",
         "popular": false,
         "available": true,
-        "keywords": ["hiroshima", "style", "okonomiyaki"]
+        "halal": null,
+        "allergens": ["Gluten", "Eggs", "Fish", "Prawns & Shrimp"]
       }
     ]
   }

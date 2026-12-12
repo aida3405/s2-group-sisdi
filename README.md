@@ -15,6 +15,7 @@ Live: https://s2-group-sisdi.web.app
 
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 | ------- | -------------------------------- | -------------- | -------------- | ---------------- |
+| Allergen and Halal Info | Helps student with food allergies and dietary restrictions. Next, helps muslim consumers to check the halal status of the food before ordering | Dashboard ( to manage the allergen and halal status ) and Vendor page ( to show the allergen and halal badge ) | vendor menu item ( allergen, halal ) | tbd |
 
 ## Run it
 

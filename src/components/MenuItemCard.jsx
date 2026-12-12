@@ -4,6 +4,8 @@ import { useAuth } from '../hooks/useAuth.js'
 import { useFavourites } from '../hooks/useFavourites.js'
 import { memo } from 'react'
 
+import AllergenBadges from '../features/allergen-halal/AllergenHalalBadges.jsx'
+
 function MenuItemCard({ item }) {
   const { addToCart } = useCart()
   const { user } = useAuth()
@@ -19,6 +21,10 @@ function MenuItemCard({ item }) {
       <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
+
+      {/* Feature: Allergen and Halal Information */}
+      <AllergenBadges item={item} />
+
       <p className="price">RM {item.price.toFixed(2)}</p>
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
         <button className="btn" disabled={!item.available} onClick={() => addToCart(item)}>
