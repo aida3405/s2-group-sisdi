@@ -1,7 +1,7 @@
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
-import { useFavourites } from '../hooks/useFavourites.js'
+import { useFavourites } from '../features/favourites/useFavourites.js'
 import { memo } from 'react'
 
 function MenuItemCard({ item }) {

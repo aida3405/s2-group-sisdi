@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { useAuth } from './useAuth.js'
+import { useAuth } from '../../hooks/useAuth.js'
 import {
   subscribeToFavourites,
   toggleFavourite,
   reorderFavourites,
   removeFavourite,
-} from '../services/favourites.js'
+} from './favourites.js'
 
 export function useFavourites() {
   const { user } = useAuth()
