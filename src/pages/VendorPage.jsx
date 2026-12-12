@@ -6,11 +6,19 @@ import { Loading, ErrorMessage } from "../components/Status.jsx";
 import OpeningHoursBadge from "../features/opening-soldout/OpeningHoursBadge.jsx";
 import AllergenHalalFilter from "../features/allergen-halal/AllergenHalalFilter.jsx";
 import QueueEstimator from "../features/queue-estimator/QueueEstimator.jsx";
+import { subscribeToOrdersByVendor } from "../services/orders.js";
+import { useSubscription } from "../hooks/useSubscription.js";
+import { estimateWaitTime } from "../features/queue-estimator/queueEstimator.js";
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams();
   const { vendor, menu, loading, error } = useVendor(id);
+  const { data: orders = [] } = useSubscription(
+    subscribeToOrdersByVendor,
+    [id],
+    [],
+  );
   const [selectedAllergens, setSelectedAllergens] = useState(() => {
     const saved = localStorage.getItem("selectedAllergens");
     return saved ? JSON.parse(saved) : [];
@@ -52,33 +60,26 @@ function VendorPage() {
       !item.allergens?.some((allergen) => selectedAllergens.includes(allergen)),
   );
 
+  const waitTime = estimateWaitTime(orders, vendor.prepMinutes ?? 5);
+
+  console.log("Vendor ID:", id);
+  console.log("Orders:", orders);
+  console.log("Wait Time:", waitTime);
+
   return (
     <section>
       <p>
         <Link to="/">← All vendors</Link>
       </p>
       <h2 className="section-title">{vendor.name}</h2>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "1rem",
-          flexWrap: "wrap",
-          marginBottom: "0.5rem",
-        }}
-      >
-        <h2 className="section-title" style={{ margin: 0 }}>
-          {vendor.name}
-        </h2>
-
-        <QueueEstimator waitTime={15} />
-      </div>
+      <QueueEstimator waitTime={waitTime} />
       <div
         style={{
           display: "flex",
           alignItems: "center",
           gap: "0.75rem",
           flexWrap: "wrap",
+          marginTop: "0.5rem",
           marginBottom: "1rem",
         }}
       >

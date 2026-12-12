@@ -3,18 +3,20 @@
 
 function QueueEstimator({ waitTime }) {
   return (
-    <span
+    <div
       style={{
-        backgroundColor: "#fff3cd",
-        color: "#856404",
-        padding: "0.4rem 0.8rem",
-        borderRadius: "999px",
-        fontWeight: "bold",
-        border: "1px solid #ffe69c",
+        display: "inline-block",
+        backgroundColor: "#e0f2fe",
+        color: "#0369a1",
+        padding: "0.6rem 1rem",
+        borderRadius: "12px",
+        fontWeight: "600",
+        marginBottom: "1rem",
+        border: "1px solid #7dd3fc",
       }}
     >
-      ⏱ About {waitTime} min wait
-    </span>
+      ⏱ Estimated waiting time: About {waitTime} minutes
+    </div>
   );
 }
 
