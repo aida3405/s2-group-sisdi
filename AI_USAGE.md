@@ -8,7 +8,7 @@
 | 2419452 | | |
 | 2414362 | Gemini | Guide on Git commands |
 | 2418900 | | |
-| 2416264 | | |
+| 2416264 | Gemini | Help to explain what does the codes mean and difficult new concepts|
 
 ## Week 10
 
@@ -18,6 +18,6 @@
 | 2419452 | | |
 | 2414362 | ChatGPT | Help me implementing and debugging the allergen filter, aligning the halal and allergen editor in MenuManager.jsx and help me find errors (found in firestore)|
 | 2418900 | | |
-| 2416264 | | |
+| 2416264 | Gemini | Guide me through avoiding direct pushes to the main, checking git sttaus to make sure .env. local stayed untracked and safely switch branches with git checkout/git pull orgin main|
 
 ## Week 11-12
