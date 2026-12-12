@@ -3,11 +3,24 @@ import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import OpeningHoursBadge from '../features/opening-soldout/OpeningHoursBadge.jsx'
+import AllergenHalalFilter from '../features/allergen-halal/AllergenHalalFilter.jsx'
+
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams()
   const { vendor, menu, loading, error } = useVendor(id)
+  const [selectedAllergens, setSelectedAllergens] = useState(() => {
+    const saved = localStorage.getItem('selectedAllergens')
+    return saved ? JSON.parse(saved) : []
+  })
+
+  useEffect(() => {
+    localStorage.setItem(
+      'selectedAllergens',
+      JSON.stringify(selectedAllergens)
+    )
+  }, [selectedAllergens])
 
   if (loading) return <Loading />
   if (error) {
@@ -30,6 +43,12 @@ function VendorPage() {
     vendorOwnerUid: vendor.ownerUid ?? null
   }))
 
+  const filteredItems = items.filter((item) =>
+  !item.allergens?.some((allergen) =>
+    selectedAllergens.includes(allergen)
+  )
+)
+
   return (
     <section>
       <p><Link to="/">← All vendors</Link></p>
@@ -39,6 +58,13 @@ function VendorPage() {
       <OpeningHoursBadge vendorId={vendor.id} fallbackIsOpen={vendor.isOpen} fallbackOpenHours={vendor.openHours} showStatus={false} />
       </div>
       <MenuList items={items} />
+      <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <AllergenHalalFilter
+        selectedAllergens={selectedAllergens}
+        onChange={setSelectedAllergens}
+      />
+
+      <MenuList items={filteredItems} />
     </section>
   )
 }

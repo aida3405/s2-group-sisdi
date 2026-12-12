@@ -16,8 +16,7 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'))
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 import RoleRoute from './components/RoleRoute.jsx'
 const SeedPage = lazy(() => import('./pages/SeedPage.jsx'))
-import FavouritesPage from './pages/FavouritesPage.jsx'
-
+import FavouritesPage from './features/favourites/FavouritesPage.jsx'
 function App() {
   return (
     <BrowserRouter>
