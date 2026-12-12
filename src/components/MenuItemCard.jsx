@@ -12,6 +12,7 @@ function MenuItemCard({ item }) {
   const { isFavourite, handleToggleFavourite } = useFavourites()
 
   const saved = isFavourite(item.id)
+  const canOrder = Boolean(item.available) && !item.soldOut
 
   return (
     <article className="card menu-card">
@@ -27,8 +28,8 @@ function MenuItemCard({ item }) {
 
       <p className="price">RM {item.price.toFixed(2)}</p>
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-        <button className="btn" disabled={!item.available} onClick={() => addToCart(item)}>
-          {item.available ? 'Add to cart' : 'Sold out'}
+        <button className="btn" disabled={!canOrder} onClick={() => addToCart(item)}>
+          {canOrder ? 'Add to cart' : 'Sold out'}
         </button>
         {user && (
           <button

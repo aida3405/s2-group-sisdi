@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToMenu, addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
+import { useOpeningHours } from '../features/opening-soldout/useOpeningHours.js'
 import AllergenHalalForm from '../features/allergen-halal/AllergenHalalForm.jsx'
 import AllergenHalalEditor from '../features/allergen-halal/AllergenHalalEditor.jsx'
 import AllergenHalalVendorInfo from '../features/allergen-halal/AllergenHalalVendorInfo.jsx'
@@ -9,6 +10,7 @@ const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: ''
 
 function MenuManager({ vendorId }) {
     const { data: menu } = useSubscription(subscribeToMenu, [vendorId], []) //3 to pass as argument to subscribeToMenu in vendors.js
+    const { toggleItemSoldOut } = useOpeningHours(vendorId)
     const [values, setValues] = useState(EMPTY)
     const [error, setError] = useState('')
     const [allergenHalalFormKey, setAllergenHalalFormKey] = useState(0);
@@ -44,13 +46,22 @@ function MenuManager({ vendorId }) {
             </div>
         )}
             <ul className="card cart-list">
-                {menu.map((item) => (
+                {menu.map((item) => {
+                    const isSoldOut = Boolean(item.soldOut) || item.available === false
+                    const isAvailable = !isSoldOut
+
+                    return (
                     <li key={item.id} className="cart-line">
                         <p className="cart-name">{item.name} · RM {Number(item.price).toFixed(2)}</p>
                         <label>
-                            <input type="checkbox" checked={item.available} onChange={ (e) =>
-                                setItemAvailable(vendorId, item.id, e.target.checked)} />
+                            <input type="checkbox" checked={isAvailable} onChange={ (e) =>
+                                toggleItemSoldOut(item.id, !e.target.checked)} />
                                 Available
+                        </label>
+                        <label>
+                            <input type="checkbox" checked={isSoldOut} onChange={ (e) =>
+                                toggleItemSoldOut(item.id, e.target.checked)} />
+                                Sold out
                         </label>
                         <button type="button" className="link danger" onClick={() =>
                             deleteMenuItem(vendorId, item.id)}>Delete</button>
@@ -62,7 +73,8 @@ function MenuManager({ vendorId }) {
                             onEdit={setEditingItem}
                         />
                     </li>
-                ))}
+                    )
+                })}
             </ul>
             <form className="card form" onSubmit={handleAdd}>
                 <h3>Add an item</h3>

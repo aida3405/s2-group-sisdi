@@ -21,6 +21,7 @@ service cloud.firestore {
             }
         }
 
+        // — Opening hours and soldout · owner 2419134 -
         match /vendors/{vendorId} {
             allow read: if resource.data.approved == true || isAdmin()
                 || (signedIn() && resource.data.ownerUid == request.auth.uid);
@@ -31,6 +32,7 @@ service cloud.firestore {
                 && request.resource.data.ownerUid == resource.data.ownerUid);
             allow delete: if isAdmin();
 
+            // — Opening hours and soldout · owner 2419134 -
             match /menu/{itemId} {
                 allow read: if true;
                 allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);

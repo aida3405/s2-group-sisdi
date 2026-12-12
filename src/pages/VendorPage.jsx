@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import OpeningHoursBadge from '../features/opening-soldout/OpeningHoursBadge.jsx'
 import AllergenHalalFilter from '../features/allergen-halal/AllergenHalalFilter.jsx'
 
 
@@ -53,6 +53,11 @@ function VendorPage() {
     <section>
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+      <p className="muted" style={{ margin: 0}}>{vendor.location}</p> 
+      <OpeningHoursBadge vendorId={vendor.id} fallbackIsOpen={vendor.isOpen} fallbackOpenHours={vendor.openHours} showStatus={false} />
+      </div>
+      <MenuList items={items} />
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <AllergenHalalFilter
         selectedAllergens={selectedAllergens}
