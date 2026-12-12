@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
-import { useFavourites } from '../hooks/useFavourites.js'
-import { useCart } from '../hooks/useCart.js'
+import { useFavourites } from './useFavourites.js'
+import { useCart } from '../../hooks/useCart.js'
 
 function FavouritesPage() {
   const { favourites, loading, moveFavourite, removeFavouriteItem } = useFavourites()

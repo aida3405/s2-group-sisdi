@@ -7,7 +7,7 @@ import {
   writeBatch,
   serverTimestamp,
 } from 'firebase/firestore'
-import { db } from '../firebase.js'
+import { db } from '../../firebase.js'
 
 function favouritesCol(uid) {
   return collection(db, 'users', uid, 'favourites')
