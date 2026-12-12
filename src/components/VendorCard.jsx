@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import OpeningHoursBadge from '../features/opening-soldout/OpeningHoursBadge.jsx'
 
 // VendorCard is now a link to /vendor/:id instead of a button that sets state.
 function VendorCard({ vendor }) {
@@ -10,10 +11,7 @@ function VendorCard({ vendor }) {
       <div>
         <h3>{vendor.name}</h3>
         <p className="muted">{vendor.location}</p>
-        <p className="muted">Open: {vendor.openHours}</p>
-        <span className={vendor.isOpen ? 'status open' : 'status closed'}>
-          {vendor.isOpen ? 'Open now' : 'Closed'}
-        </span>
+        <OpeningHoursBadge vendorId={vendor.id} fallbackIsOpen={vendor.isOpen} fallbackOpenHours={vendor.openHours} showHours={false} />
       </div>
     </Link>
   )
