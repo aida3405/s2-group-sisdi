@@ -15,10 +15,11 @@ Live: https://s2-group-sisdi.web.app
 
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 | ------- | -------------------------------- | -------------- | -------------- | ---------------- |
+| Opening Hours and sold out | prevents students from ordering from a closed stall or a sold out menu item and lets vendors update hours or availability in one place without conflicting flags. it helps students browsing/ordering and vendors managing their stall | Vendor Dashboard (/dashboard), Home/Vendors list (/), Vendor Detail/Vendor Page(/vendor/:id)| vendors/{vendorId} (openHours : string e.g.: "8:00 am - 12:00 pm" or "Closed today", isOpen:boolean) and vendors/{vendorId}/menu/{itemId} (available:boolean, soldOut: boolean) | tbd |
 
 ## Run it
 
-1. git clone <repo URL> && cd s1-team-rahmah
+1. git clone <repo URL> && cd s2-group-sisdi
 2. npm install
 3. Create .env.local with the VITE*FIREBASE*\* keys (from the group chat, never on GitHub)
 4. npm run dev
