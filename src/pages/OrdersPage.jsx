@@ -1,33 +1,33 @@
-import { useState } from "react";
-import { Link } from "react-router";
-import { useMyOrders } from "../hooks/useMyOrders.js";
-import { useAuth } from "../hooks/useAuth.js";
-import { Loading, ErrorMessage } from "../components/Status.jsx";
-import OrderStatus from "../components/OrderStatus.jsx";
-import OrderActions from "../components/OrderActions.jsx";
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { useMyOrders } from '../hooks/useMyOrders.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
+import OrderStatus from '../components/OrderStatus.jsx'
+import OrderActions from '../components/OrderActions.jsx'
 /*2418900 - Rating and Reviews */
-import RatingForm from "../features/rating-review/RatingForm.jsx";
-import { useMyReviewedOrders } from "../features/rating-review/useRatings.js";
+import RatingForm from '../features/rating-review/RatingForm.jsx'
+import { useMyReviewedOrders } from '../features/rating-review/useRatings.js'
 
 function OrdersPage() {
-  const { orders, loading, error } = useMyOrders();
+  const { orders, loading, error } = useMyOrders()
   /*2418900 - Rating and Reviews */
-  const { user } = useAuth();
-  const reviewedMap = useMyReviewedOrders(user?.uid);
-  const [ratingOrder, setRatingOrder] = useState(null);
-  const [successMsg, setSuccessMsg] = useState("");
+  const { user } = useAuth()
+  const reviewedMap = useMyReviewedOrders(user?.uid)
+  const [ratingOrder, setRatingOrder] = useState(null)
+  const [successMsg, setSuccessMsg] = useState("")
 
   function handleRateSuccess() {
-    setRatingOrder(null);
-    setSuccessMsg("Successfully rated! Thank you for your review.");
-    setTimeout(() => setSuccessMsg(""), 3500);
+    setRatingOrder(null)
+    setSuccessMsg("Successfully rated! Thank you for your review.")
+    setTimeout(() => setSuccessMsg(""), 3500)
   }
 
-  if (loading) return <Loading />;
+  if (loading) return <Loading />
   if (error) {
     return (
       <ErrorMessage message={error} onRetry={() => window.location.reload()} />
-    );
+    )
   }
   if (orders.length === 0) {
     return (
@@ -37,7 +37,7 @@ function OrdersPage() {
           No orders yet. <Link to="/">Browse vendors</Link>
         </p>
       </section>
-    );
+    )
   }
 
   return (
@@ -47,7 +47,7 @@ function OrdersPage() {
       {successMsg && (
         <p
           className="status open"
-          style={{ marginBottom: "0.75rem", padding: "0.5rem 0.9rem" }}
+          style={{ marginBottom: '0.75rem', padding: '0.5rem 0.9rem' }}
         >
           ✓ {successMsg}
         </p>
@@ -55,7 +55,7 @@ function OrdersPage() {
 
       <ul className="order-list">
         {orders.map((order) => {
-          const existingReview = reviewedMap[order.id];
+          const existingReview = reviewedMap[order.id]
 
           return (
             <li key={order.id} className="card">
@@ -93,7 +93,7 @@ function OrdersPage() {
               <OrderStatus status={order.status} />
               <OrderActions order={order} />
             </li>
-          );
+          )
         })}
       </ul>
 
@@ -106,7 +106,7 @@ function OrdersPage() {
         />
       )}
     </section>
-  );
+  )
 }
 
-export default OrdersPage;
+export default OrdersPage
