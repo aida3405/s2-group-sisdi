@@ -14,7 +14,7 @@ export async function placeOrders(user, cart, details) {
   }
   const batch = writeBatch(db)
   for (const [vendorId, lines] of byVendor) {
-    const ref = doc(collection(db, "orders")) //new document, auto id
+    const ref = doc(collection(db, 'orders')) //new document, auto id
     batch.set(ref, {
       studentUid: user.uid,
       studentName: details.name,
@@ -40,7 +40,7 @@ export async function placeOrders(user, cart, details) {
 export function subscribeToMyOrders(uid, onData, onError) {
   //TODO3: const q = query(collection(db, 'orders'), where(...)) only this student's orders
   //hint: the field is 'studentUid' and must equal uid
-  const q = query(collection(db, "orders"), where("studentUid", "==", uid))
+  const q = query(collection(db, 'orders'), where('studentUid', '==', uid))
 
   return onSnapshot(
     q,
@@ -60,8 +60,8 @@ export function subscribeToMyOrders(uid, onData, onError) {
 
 export function subscribeToVendorOrders(ownerUid, onData, onError) {
   const q = query(
-    collection(db, "orders"),
-    where("vendorOwnerUid", "==", ownerUid),
+    collection(db, 'orders'),
+    where('vendorOwnerUid', '==', ownerUid),
   )
   return onSnapshot(
     q,
@@ -71,20 +71,20 @@ export function subscribeToVendorOrders(ownerUid, onData, onError) {
 }
 
 export const updateOrderStatus = (orderId, status) =>
-  updateDoc(doc(db, "orders", orderId), { status })
+  updateDoc(doc(db, 'orders', orderId), { status })
 
 //change one field, other field of order stay as they are
 export function changePickupTime(orderId, pickupTime) {
-  return updateDoc(doc(db, "orders", orderId), { pickupTime })
+  return updateDoc(doc(db, 'orders', orderId), { pickupTime })
 }
 
 //delete: remove whole doc
 export function cancelOrder(orderId) {
-  return deleteDoc(doc(db, "orders", orderId)) //as changePickupTime
+  return deleteDoc(doc(db, 'orders', orderId)) //as changePickupTime
 }
 
 export function subscribeToOrdersByVendor(vendorId, onData, onError) {
-  const q = query(collection(db, "orders"), where("vendorId", "==", vendorId))
+  const q = query(collection(db, 'orders'), where('vendorId', '==', vendorId))
 
   return onSnapshot(
     q,
