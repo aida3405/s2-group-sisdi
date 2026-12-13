@@ -9,6 +9,7 @@ import QueueEstimator from '../features/queue-estimator/QueueEstimator.jsx'
 import { subscribeToOrdersByVendor } from '../services/orders.js'
 import { useSubscription } from '../hooks/useSubscription.js'
 import { estimateWaitTime } from '../features/queue-estimator/queueEstimator.js'
+import ShopReviews from '../features/rating-review/ShopReviews.jsx'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {

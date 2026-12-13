@@ -1,39 +1,39 @@
 // Feature: Ratings and Reviews
 // Owner: 2418900
-import { useState } from "react";
-import { submitRatingReview } from "./useRatings.js";
+import { useState } from 'react'
+import { submitRatingReview } from './useRatings.js'
 
 function RatingForm({ order, user, onClose, onSuccess }) {
-  const [values, setValues] = useState({ rate: 0, review: "" });
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [values, setValues] = useState({ rate: 0, review: "" })
+  const [error, setError] = useState("")
+  const [submitting, setSubmitting] = useState(false)
 
   function handleChange(event) {
-    const { name, value } = event.target;
-    setValues((prev) => ({ ...prev, [name]: value }));
+    const { name, value } = event.target
+    setValues((prev) => ({ ...prev, [name]: value }))
   }
 
   async function handleSubmit(event) {
-    event.preventDefault();
+    event.preventDefault()
     if (values.rate < 1) {
-      setError("Please select a star rating.");
-      return;
+      setError("Please select a star rating.")
+      return
     }
-    setError("");
-    setSubmitting(true);
+    setError("")
+    setSubmitting(true)
     try {
-      await submitRatingReview(user, order, values);
+      await submitRatingReview(user, order, values)
       if (onSuccess) {
-        onSuccess();
+        onSuccess()
       } else {
-        onClose();
+        onClose()
       }
     } catch (err) {
       setError(
         "Could not submit review. Make sure this order is not already rated.",
-      );
+      )
     } finally {
-      setSubmitting(false);
+      setSubmitting(false)
     }
   }
 
@@ -87,7 +87,7 @@ function RatingForm({ order, user, onClose, onSuccess }) {
         </form>
       </div>
     </div>
-  );
+  )
 }
 
-export default RatingForm;
+export default RatingForm

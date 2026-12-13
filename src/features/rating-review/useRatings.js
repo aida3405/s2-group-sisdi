@@ -1,6 +1,6 @@
 // Feature: Ratings and Reviews
 // Owner: 2418900
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"
 import {
   collection,
   doc,
@@ -9,8 +9,8 @@ import {
   setDoc,
   serverTimestamp,
   where,
-} from "firebase/firestore";
-import { db } from "../../firebase.js";
+} from "firebase/firestore"
+import { db } from "../../firebase.js"
 
 //  Using setDoc(order.id) so 1 review per order is enforced
 export async function submitRatingReview(user, order, details) {
@@ -22,47 +22,47 @@ export async function submitRatingReview(user, order, details) {
     userId: user.uid,
     studentName: order.studentName || user?.displayName || "Student",
     timestamp: serverTimestamp(),
-  });
+  })
 }
 
 // Custom hook with onSnapshot + unsubscribe for your shop's reviews
 export function useRatings(vendorId) {
-  const [reviews, setReviews] = useState([]);
+  const [reviews, setReviews] = useState([])
 
   useEffect(() => {
-    if (!vendorId) return;
+    if (!vendorId) return
     const q = query(
       collection(db, "reviews"),
       where("vendorId", "==", vendorId),
-    );
+    )
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
       list.sort(
         (a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0),
-      );
-      setReviews(list);
-    });
-    return () => unsubscribe();
-  }, [vendorId]);
+      )
+      setReviews(list)
+    })
+    return () => unsubscribe()
+  }, [vendorId])
 
-  return { reviews };
+  return { reviews }
 }
 
 export function useMyReviewedOrders(userId) {
-  const [reviewedMap, setReviewedMap] = useState({});
+  const [reviewedMap, setReviewedMap] = useState({})
 
   useEffect(() => {
-    if (!userId) return;
-    const q = query(collection(db, "reviews"), where("userId", "==", userId));
+    if (!userId) return
+    const q = query(collection(db, "reviews"), where("userId", "==", userId))
     const unsubscribe = onSnapshot(q, (snapshot) => {
-      const map = {};
+      const map = {}
       snapshot.docs.forEach((d) => {
-        map[d.id] = d.data(); // key is orderId
-      });
-      setReviewedMap(map);
-    });
-    return () => unsubscribe();
-  }, [userId]);
+        map[d.id] = d.data() // key is orderId
+      })
+      setReviewedMap(map)
+    })
+    return () => unsubscribe()
+  }, [userId])
 
-  return reviewedMap;
+  return reviewedMap
 }

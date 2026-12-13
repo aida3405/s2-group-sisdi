@@ -1,16 +1,16 @@
 // Feature: Ratings and Reviews
 // Owner: 2418900
-import { useRatings } from "./useRatings.js";
+import { useRatings } from "./useRatings.js"
 
 function ShopReviews({ vendorId }) {
-  const { reviews } = useRatings(vendorId);
+  const { reviews } = useRatings(vendorId)
 
   const avgRating =
     reviews.length > 0
       ? (
           reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
         ).toFixed(1)
-      : null;
+      : null
 
   return (
     <section style={{ marginTop: "1.5rem" }}>
@@ -40,7 +40,7 @@ function ShopReviews({ vendorId }) {
         </ul>
       )}
     </section>
-  );
+  )
 }
 
-export default ShopReviews;
+export default ShopReviews

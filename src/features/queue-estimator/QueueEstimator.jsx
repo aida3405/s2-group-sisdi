@@ -17,7 +17,7 @@ function QueueEstimator({ waitTime }) {
     >
       ⏱ Estimated waiting time: About {waitTime} minutes
     </div>
-  );
+  )
 }
 
-export default QueueEstimator;
+export default QueueEstimator
