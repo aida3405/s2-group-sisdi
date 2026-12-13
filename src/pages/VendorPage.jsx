@@ -20,18 +20,18 @@ function VendorPage() {
     [],
   )
   const [selectedAllergens, setSelectedAllergens] = useState(() => {
-    const saved = localStorage.getItem("selectedAllergens")
+    const saved = localStorage.getItem('selectedAllergens')
     return saved ? JSON.parse(saved) : []
   })
 
   useEffect(() => {
     localStorage.setItem(
-      "selectedAllergens",
+      'selectedAllergens',
       JSON.stringify(selectedAllergens),
     )
   }, [selectedAllergens])
 
-  if (loading) return <Loading />
+  if (loading) return <Loading />;
   if (error) {
     return (
       <ErrorMessage message={error} onRetry={() => window.location.reload()} />
@@ -46,7 +46,7 @@ function VendorPage() {
           There is no vendor called “{id}”. <Link to="/">Back to vendors</Link>
         </p>
       </section>
-    )
+    );
   }
 
   const items = menu.map((item) => ({
@@ -71,12 +71,12 @@ function VendorPage() {
       <QueueEstimator waitTime={waitTime} />
       <div
         style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "0.75rem",
-          flexWrap: "wrap",
-          marginTop: "0.5rem",
-          marginBottom: "1rem",
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.75rem',
+          flexWrap: 'wrap',
+          marginTop: '0.5rem',
+          marginBottom: '1rem',
         }}
       >
         <p className="muted" style={{ margin: 0 }}>
@@ -99,6 +99,8 @@ function VendorPage() {
       />
 
       <MenuList items={filteredItems} />
+      {/*2418900 - Rating and Reviews */}
+      <ShopReviews vendorId={vendor.id} />
     </section>
   )
 }
