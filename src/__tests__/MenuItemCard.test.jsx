@@ -4,11 +4,11 @@ import userEvent from '@testing-library/user-event'
 import MenuItemCard from '../components/MenuItemCard.jsx'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
-import { useFavourites } from '../hooks/useFavourites.js'
+import { useFavourites } from '../features/favourites/useFavourites.js'
 
 vi.mock('../hooks/useCart.js', () => ({ useCart: vi.fn() }))
 vi.mock('../hooks/useAuth.js', () => ({ useAuth: vi.fn() }))
-vi.mock('../hooks/useFavourites.js', () => ({ useFavourites: vi.fn() }))
+vi.mock('../features/favourites/useFavourites.js', () => ({ useFavourites: vi.fn() }))
 
 const item = {
     id: 'x1', name: 'Nasi Lemak Ayam', description: 'Coconut rice', price: 7.5, category: 'Rice', available: true
