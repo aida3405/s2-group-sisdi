@@ -90,10 +90,6 @@ function VendorPage() {
           showStatus={false}
         />
       </div>
-      <MenuList items={items} />
-      <p className="muted">
-        {vendor.location} · {vendor.openHours}
-      </p>
       <AllergenHalalFilter
         selectedAllergens={selectedAllergens}
         onChange={setSelectedAllergens}
