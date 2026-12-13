@@ -1,41 +1,41 @@
-import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router";
-import { useVendor } from "../hooks/useVendor.js";
-import MenuList from "../components/MenuList.jsx";
-import { Loading, ErrorMessage } from "../components/Status.jsx";
-import OpeningHoursBadge from "../features/opening-soldout/OpeningHoursBadge.jsx";
-import AllergenHalalFilter from "../features/allergen-halal/AllergenHalalFilter.jsx";
-import QueueEstimator from "../features/queue-estimator/QueueEstimator.jsx";
-import { subscribeToOrdersByVendor } from "../services/orders.js";
-import { useSubscription } from "../hooks/useSubscription.js";
-import { estimateWaitTime } from "../features/queue-estimator/queueEstimator.js";
+import { useState, useEffect } from 'react'
+import { Link, useParams } from 'react-router'
+import { useVendor } from '../hooks/useVendor.js'
+import MenuList from '../components/MenuList.jsx'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
+import OpeningHoursBadge from '../features/opening-soldout/OpeningHoursBadge.jsx'
+import AllergenHalalFilter from '../features/allergen-halal/AllergenHalalFilter.jsx'
+import QueueEstimator from '../features/queue-estimator/QueueEstimator.jsx'
+import { subscribeToOrdersByVendor } from '../services/orders.js'
+import { useSubscription } from '../hooks/useSubscription.js'
+import { estimateWaitTime } from '../features/queue-estimator/queueEstimator.js'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
-  const { id } = useParams();
-  const { vendor, menu, loading, error } = useVendor(id);
+  const { id } = useParams()
+  const { vendor, menu, loading, error } = useVendor(id)
   const { data: orders = [] } = useSubscription(
     subscribeToOrdersByVendor,
     [id],
     [],
-  );
+  )
   const [selectedAllergens, setSelectedAllergens] = useState(() => {
-    const saved = localStorage.getItem("selectedAllergens");
-    return saved ? JSON.parse(saved) : [];
-  });
+    const saved = localStorage.getItem("selectedAllergens")
+    return saved ? JSON.parse(saved) : []
+  })
 
   useEffect(() => {
     localStorage.setItem(
       "selectedAllergens",
       JSON.stringify(selectedAllergens),
-    );
-  }, [selectedAllergens]);
+    )
+  }, [selectedAllergens])
 
-  if (loading) return <Loading />;
+  if (loading) return <Loading />
   if (error) {
     return (
       <ErrorMessage message={error} onRetry={() => window.location.reload()} />
-    );
+    )
   }
 
   if (!vendor) {
@@ -46,21 +46,21 @@ function VendorPage() {
           There is no vendor called “{id}”. <Link to="/">Back to vendors</Link>
         </p>
       </section>
-    );
+    )
   }
 
   const items = menu.map((item) => ({
     ...item,
     vendorName: vendor.name,
     vendorOwnerUid: vendor.ownerUid ?? null,
-  }));
+  }))
 
   const filteredItems = items.filter(
     (item) =>
       !item.allergens?.some((allergen) => selectedAllergens.includes(allergen)),
-  );
+  )
 
-  const waitTime = estimateWaitTime(orders, vendor.prepMinutes ?? 5);
+  const waitTime = estimateWaitTime(orders, vendor.prepMinutes ?? 5)
 
   return (
     <section>
@@ -100,7 +100,7 @@ function VendorPage() {
 
       <MenuList items={filteredItems} />
     </section>
-  );
+  )
 }
 
-export default VendorPage;
+export default VendorPage
