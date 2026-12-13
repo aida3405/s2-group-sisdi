@@ -27,6 +27,8 @@ function DashboardPage() {
       <OpeningHoursEditor vendorId={vendor.id} />
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
+      {/*2418900 - Rating and Reviews */}
+      <ShopReviews vendorId={vendor.id} />
     </section>
   )
 }
