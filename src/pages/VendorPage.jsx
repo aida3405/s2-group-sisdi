@@ -1,33 +1,41 @@
-import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router";
-import { useVendor } from "../hooks/useVendor.js";
-import MenuList from "../components/MenuList.jsx";
-import { Loading, ErrorMessage } from "../components/Status.jsx";
-import OpeningHoursBadge from "../features/opening-soldout/OpeningHoursBadge.jsx";
-import AllergenHalalFilter from "../features/allergen-halal/AllergenHalalFilter.jsx";
-import ShopReviews from "../features/rating-review/ShopReviews.jsx"; /*2418900 - Rating and Reviews */
+import { useState, useEffect } from 'react'
+import { Link, useParams } from 'react-router'
+import { useVendor } from '../hooks/useVendor.js'
+import MenuList from '../components/MenuList.jsx'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
+import OpeningHoursBadge from '../features/opening-soldout/OpeningHoursBadge.jsx'
+import AllergenHalalFilter from '../features/allergen-halal/AllergenHalalFilter.jsx'
+import QueueEstimator from '../features/queue-estimator/QueueEstimator.jsx'
+import { subscribeToOrdersByVendor } from '../services/orders.js'
+import { useSubscription } from '../hooks/useSubscription.js'
+import { estimateWaitTime } from '../features/queue-estimator/queueEstimator.js'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
-  const { id } = useParams();
-  const { vendor, menu, loading, error } = useVendor(id);
+  const { id } = useParams()
+  const { vendor, menu, loading, error } = useVendor(id)
+  const { data: orders = [] } = useSubscription(
+    subscribeToOrdersByVendor,
+    [id],
+    [],
+  )
   const [selectedAllergens, setSelectedAllergens] = useState(() => {
-    const saved = localStorage.getItem("selectedAllergens");
-    return saved ? JSON.parse(saved) : [];
-  });
+    const saved = localStorage.getItem("selectedAllergens")
+    return saved ? JSON.parse(saved) : []
+  })
 
   useEffect(() => {
     localStorage.setItem(
       "selectedAllergens",
       JSON.stringify(selectedAllergens),
-    );
-  }, [selectedAllergens]);
+    )
+  }, [selectedAllergens])
 
   if (loading) return <Loading />;
   if (error) {
     return (
       <ErrorMessage message={error} onRetry={() => window.location.reload()} />
-    );
+    )
   }
 
   if (!vendor) {
@@ -45,12 +53,14 @@ function VendorPage() {
     ...item,
     vendorName: vendor.name,
     vendorOwnerUid: vendor.ownerUid ?? null,
-  }));
+  }))
 
   const filteredItems = items.filter(
     (item) =>
       !item.allergens?.some((allergen) => selectedAllergens.includes(allergen)),
-  );
+  )
+
+  const waitTime = estimateWaitTime(orders, vendor.prepMinutes ?? 5)
 
   return (
     <section>
@@ -58,12 +68,14 @@ function VendorPage() {
         <Link to="/">← All vendors</Link>
       </p>
       <h2 className="section-title">{vendor.name}</h2>
+      <QueueEstimator waitTime={waitTime} />
       <div
         style={{
           display: "flex",
           alignItems: "center",
           gap: "0.75rem",
           flexWrap: "wrap",
+          marginTop: "0.5rem",
           marginBottom: "1rem",
         }}
       >

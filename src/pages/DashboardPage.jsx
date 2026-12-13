@@ -9,27 +9,25 @@ import OpeningHoursEditor from "../features/opening-soldout/OpeningHoursEditor.j
 import ShopReviews from "../features/rating-review/ShopReviews.jsx"; /*2418900 - Rating and Reviews */
 
 function DashboardPage() {
-  const { user } = useAuth();
+  const { user } = useAuth()
   const { data: vendor, loading } = useSubscription(subscribeToMyVendor, [
     user?.uid,
-  ]);
-  if (loading) return <Loading />;
+  ])
+  if (loading) return <Loading />
   if (!vendor)
     return (
       <p className="muted">
         You do not own a shop yet. <Link to="/become-vendor">Apply</Link>
       </p>
-    );
+    )
   return (
     <section>
       <h2 className="section-title">{vendor.name} dashboard</h2>
       <OpeningHoursEditor vendorId={vendor.id} />
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
-      {/*2418900 - Rating and Reviews */}
-      <ShopReviews vendorId={vendor.id} />
     </section>
-  );
+  )
 }
 
-export default DashboardPage;
+export default DashboardPage
