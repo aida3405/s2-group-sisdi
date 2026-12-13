@@ -61,5 +61,24 @@ service cloud.firestore {
             allow update: if false;
             allow delete: if false;
         }
+
+        // — Ratings and reviews · owner 2418900 -
+        match /reviews/{orderId} {
+            allow read: if true;
+
+            allow create: if signedIn()
+                && !exists(/databases/$(database)/documents/reviews/$(orderId))
+                && get(/databases/$(database)/documents/orders/$(orderId)).data.studentUid == request.auth.uid
+                && get(/databases/$(database)/documents/orders/$(orderId)).data.status == 'Collected'
+                && request.resource.data.userId == request.auth.uid
+                && request.resource.data.orderId == orderId
+                && request.resource.data.rating is int
+                && request.resource.data.rating >= 1
+                && request.resource.data.rating <= 5
+                && request.resource.data.review is string
+                && request.resource.data.review.size() <= 300;
+
+            allow update, delete: if false;
+        }
     }
 }

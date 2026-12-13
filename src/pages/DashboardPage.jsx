@@ -6,7 +6,8 @@ import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
 import { Loading } from '../components/Status.jsx'
 import OpeningHoursEditor from '../features/opening-soldout/OpeningHoursEditor.jsx'
-import ShopReviews from '../features/rating-review/ShopReviews.jsx /*2418900 - Rating and Reviews */
+/*2418900-Rating and Reviews*/
+import ShopReviews from '../features/rating-review/ShopReviews.jsx'
 
 function DashboardPage() {
   const { user } = useAuth()
