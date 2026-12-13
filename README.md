@@ -17,7 +17,8 @@ Live: https://s2-group-sisdi.web.app
 | ------- | -------------------------------- | -------------- | -------------- | ---------------- |
 | Opening Hours and sold out | prevents students from ordering from a closed stall or a sold out menu item and lets vendors update hours or availability in one place without conflicting flags. it helps students browsing/ordering and vendors managing their stall | Vendor Dashboard (/dashboard), Home/Vendors list (/), Vendor Detail/Vendor Page(/vendor/:id)| vendors/{vendorId} (openHours : string e.g.: "8:00 am - 12:00 pm" or "Closed today", isOpen:boolean) and vendors/{vendorId}/menu/{itemId} (available:boolean, soldOut: boolean) | tbd |
 | Allergen and Halal Info | Helps student with food allergies and dietary restrictions. Next, helps muslim consumers to check the halal status of the food before ordering | Dashboard ( to manage the allergen and halal status ) and Vendor page ( to show the allergen and halal badge ) | vendor menu item ( allergen, halal ) | tbd |
-
+| Favourites| lets signed-in students bookmark their go-to items across stalls, arrange them in priority order, and quick-add them into the cart without searching every time | Favourites page (favourites, FavouritesPage.jsx) and vendor menu cards (MenuItemCard.jsx) | users/{uid}/favourites/{itemId} (position: number, item metadata/snapshot, private per user via firestore.rules) | Firestore real-time onSnapshot listener with local SDK persistence + localStorage cart (campuseats-cart) for quick reorders 
+|
 ## Run it
 
 1. git clone <repo URL> && cd s2-group-sisdi
