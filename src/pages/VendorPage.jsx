@@ -62,10 +62,6 @@ function VendorPage() {
 
   const waitTime = estimateWaitTime(orders, vendor.prepMinutes ?? 5);
 
-  console.log("Vendor ID:", id);
-  console.log("Orders:", orders);
-  console.log("Wait Time:", waitTime);
-
   return (
     <section>
       <p>

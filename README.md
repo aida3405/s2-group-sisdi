@@ -3,20 +3,22 @@
 Live: https://s2-group-sisdi.web.app
 
 ## Members
-| Matric  | Role   | Shop          | Feature                 | Branch                                | Folder                       |
-| ------- | ------ | ------------- | ----------------------- | ------------------------------------- | ---------------------------- |
-| 2419134 | Setup Leader | Makan Pagi  | Opening Hours and sold out         | shop-2419134, feature-opening-soldout | src/features/opening-soldout |
-| 2419452 | Member | Campus Bites  | Queue Estimator         | shop-2419452, feature-queue-estimator | src/features/queue-estimator |
-| 2414362 | Member | Ruang Café    | Allergen and Halal Info | shop-2414362, feature-allergen-halal  | src/features/allergen-halal  |
-| 2418900 | Member | Sobby JK Cafe | Rating and Review       | shop-2418900, feature-rating-review   | src/features/rating-review   |
-| 2416264 | Member | Cake Izzmn | Favourites | shop-2416264, feature-favourites | src/features/favourites |
+
+| Matric  | Role         | Shop          | Feature                    | Branch                                | Folder                       |
+| ------- | ------------ | ------------- | -------------------------- | ------------------------------------- | ---------------------------- |
+| 2419134 | Setup Leader | Makan Pagi    | Opening Hours and sold out | shop-2419134, feature-opening-soldout | src/features/opening-soldout |
+| 2419452 | Member       | Campus Bites  | Queue Estimator            | shop-2419452, feature-queue-estimator | src/features/queue-estimator |
+| 2414362 | Member       | Ruang Café    | Allergen and Halal Info    | shop-2414362, feature-allergen-halal  | src/features/allergen-halal  |
+| 2418900 | Member       | Sobby JK Cafe | Rating and Review          | shop-2418900, feature-rating-review   | src/features/rating-review   |
+| 2416264 | Member       | Cake Izzmn    | Favourites                 | shop-2416264, feature-favourites      | src/features/favourites      |
 
 ## Features
 
-| Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
-| ------- | -------------------------------- | -------------- | -------------- | ---------------- |
-| Opening Hours and sold out | prevents students from ordering from a closed stall or a sold out menu item and lets vendors update hours or availability in one place without conflicting flags. it helps students browsing/ordering and vendors managing their stall | Vendor Dashboard (/dashboard), Home/Vendors list (/), Vendor Detail/Vendor Page(/vendor/:id)| vendors/{vendorId} (openHours : string e.g.: "8:00 am - 12:00 pm" or "Closed today", isOpen:boolean) and vendors/{vendorId}/menu/{itemId} (available:boolean, soldOut: boolean) | tbd |
-| Allergen and Halal Info | Helps student with food allergies and dietary restrictions. Next, helps muslim consumers to check the halal status of the food before ordering | Dashboard ( to manage the allergen and halal status ) and Vendor page ( to show the allergen and halal badge ) | vendor menu item ( allergen, halal ) | tbd |
+| Feature                    | Problem it solves (who it helps)                                                                                                                                                                                                       | Screen / route                                                                                                 | Firestore data                                                                                                                                                                  | Offline strategy |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| Opening Hours and sold out | prevents students from ordering from a closed stall or a sold out menu item and lets vendors update hours or availability in one place without conflicting flags. it helps students browsing/ordering and vendors managing their stall | Vendor Dashboard (/dashboard), Home/Vendors list (/), Vendor Detail/Vendor Page(/vendor/:id)                   | vendors/{vendorId} (openHours : string e.g.: "8:00 am - 12:00 pm" or "Closed today", isOpen:boolean) and vendors/{vendorId}/menu/{itemId} (available:boolean, soldOut: boolean) | tbd              |
+| Allergen and Halal Info    | Helps student with food allergies and dietary restrictions. Next, helps muslim consumers to check the halal status of the food before ordering                                                                                         | Dashboard ( to manage the allergen and halal status ) and Vendor page ( to show the allergen and halal badge ) | vendor menu item ( allergen, halal )                                                                                                                                            | tbd              |
+| Queue Estimator            | Helps students estimate waiting time before placing an order. It reduces uncertainty during busy periods and helps students choose shops with shorter queues.                                                                          | Vendor Page (/vendor/:id)                                                                                      | vendors/{vendorId} (prepMinutes), orders collection (active orders)                                                                                                             | tbd              |
 
 ## Run it
 
