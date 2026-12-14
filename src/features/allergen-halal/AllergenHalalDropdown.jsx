@@ -1,17 +1,27 @@
 // Feature: Allergen and Halal Information (Halal Choice)
 // Owner: 2414362
 
+import { useState } from "react";
 import { updateMenuItemHalal } from "../../services/vendors.js";
 
 function AllergenHalalDropdown({ vendorId, item }) {
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
   async function handleChange(e) {
     const value = e.target.value;
     const halal = value === "" ? null : value === "true";
+
+    setSaving(true);
+    setError("");
 
     try {
       await updateMenuItemHalal(vendorId, item.id, halal);
     } catch (err) {
       console.error("Failed to update halal status:", err);
+      setError("Failed to save. Please try again.");
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -24,7 +34,7 @@ function AllergenHalalDropdown({ vendorId, item }) {
           item.halal === true
             ? "halal-verified"
             : item.halal === false
-              ? "halal-not-verified"
+              ? "halal-not-halal"
               : "halal-unverified"
         }`}
         aria-label={`Halal status for ${item.name}`}

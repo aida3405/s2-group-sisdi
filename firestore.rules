@@ -36,6 +36,9 @@ service cloud.firestore {
             allow delete: if isAdmin();
 
             // — Opening hours and soldout · owner 2419134 -
+            // — Allergen and Halal Info · owner 2414362 —
+            // (Allergen and Halal Info) updates halal and allergen fields
+            // (Allergen and Halal Info) everyone can read halal and allergen badge
             match /menu/{itemId} {
                 allow read: if true;
                 allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
