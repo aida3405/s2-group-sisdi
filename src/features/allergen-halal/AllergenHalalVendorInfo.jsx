@@ -21,7 +21,7 @@ function AllergenHalalVendorInfo({ vendorId, item, onEdit }) {
               </span>
             ))
           ) : (
-            <span className="no-allergens">None listed</span>
+            <span className="no-allergens">No allergen information provided</span>
           )}
 
           <button
