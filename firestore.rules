@@ -22,6 +22,9 @@ service cloud.firestore {
         }
 
         // — Opening hours and soldout · owner 2419134 -
+        // — Queue estimator · owner 2419452 -
+        // prepMinutes stored in vendors/{vendorId}
+        // Vendor owner updates it; everyone reads it
         match /vendors/{vendorId} {
             allow read: if resource.data.approved == true || isAdmin()
                 || (signedIn() && resource.data.ownerUid == request.auth.uid);
