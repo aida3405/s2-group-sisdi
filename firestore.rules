@@ -6,18 +6,26 @@ service cloud.firestore {
         function isUser(uid) { return signedIn() && request.auth.uid == uid; }
         function userDoc() { return /databases/$(database)/documents/users/$(request.auth.uid); }
         function isAdmin() { return signedIn() && exists(userDoc()) && get(userDoc()).data.role == 'admin'; }
+        function vendorDoc(vendorId) { return /databases/$(database)/documents/vendors/$(vendorId); }
         function vendorOwner(vendorId) {
-            return get(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid;
+            return signedIn() && exists(vendorDoc(vendorId))
+                ? get(vendorDoc(vendorId)).data.ownerUid
+                : null;
         }
 
+        // — Favourites · owner 2416264 -
         match /users/{uid} {
             allow read: if isUser(uid) || isAdmin();
             allow create: if isUser(uid) && request.resource.data.role == 'student';
             allow update: if isAdmin() || (isUser(uid) && request.resource.data.role == resource.data.role);
             allow delete: if isAdmin();
-            
+
             match /favourites/{favId} {
-                allow read, write: if isUser(uid);
+                allow read: if isUser(uid);
+                allow create, update: if isUser(uid)
+                    && (!('position' in request.resource.data)
+                        || (request.resource.data.position is number && request.resource.data.position >= 0));
+                allow delete: if isUser(uid);
             }
         }
 
@@ -42,24 +50,25 @@ service cloud.firestore {
         match /orders/{orderId} {
             allow read: if signedIn() && (resource.data.studentUid == request.auth.uid
                 || resource.data.vendorOwnerUid == request.auth.uid || isAdmin());
+
             allow create: if signedIn()
                 && request.resource.data.studentUid == request.auth.uid
                 && request.resource.data.status == 'Received'
                 && request.resource.data.vendorOwnerUid == vendorOwner(request.resource.data.vendorId);
-            allow create: if false;
-            allow update: if signedIn()
-                && resource.data.vendorOwnerUid == request.auth.uid
-                && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
-            allow update: if false;
-            allow update: if signedIn()
-                && resource.data.studentUid == request.auth.uid
-                && resource.data.status == 'Received'
-                && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pickupTime']);
-            allow delete: if signedIn()
-                && resource.data.studentUid == request.auth.uid
-                && resource.data.status == 'Received';
-            allow update: if false;
-            allow delete: if false;
+
+            allow update: if isAdmin()
+                || (signedIn()
+                    && resource.data.vendorOwnerUid == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']))
+                || (signedIn()
+                    && resource.data.studentUid == request.auth.uid
+                    && resource.data.status == 'Received'
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pickupTime']));
+
+            allow delete: if isAdmin()
+                || (signedIn()
+                    && resource.data.studentUid == request.auth.uid
+                    && resource.data.status == 'Received');
         }
 
         // — Ratings and reviews · owner 2418900 -
