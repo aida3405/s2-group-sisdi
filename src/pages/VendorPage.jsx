@@ -10,11 +10,13 @@ import { useSubscription } from '../hooks/useSubscription.js'
 import { estimateWaitTime } from '../features/queue-estimator/queueEstimator.js'
 import ShopReviews from '../features/rating-review/ShopReviews.jsx'
 import useAllergenFilter from '../features/allergen-halal/useAllergenFilter.js'
+import useMenuItems from '../features/allergen-halal/useMenuItems.js'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams()
-  const { vendor, menu, loading, error } = useVendor(id)
+  const { vendor, loading, error } = useVendor(id)
+  const { items: menu, loading: menuLoading, error: menuError } = useMenuItems(id)
   const { data: orders = [] } = useSubscription(
     subscribeToOrdersByVendor,
     [id],
@@ -26,10 +28,10 @@ function VendorPage() {
     filterMenuItems,
   } = useAllergenFilter()
 
-  if (loading) return <Loading />;
-  if (error) {
+  if (loading || menuLoading) return <Loading />;
+  if (error || menuError) {
     return (
-      <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+      <ErrorMessage message={error || menuError} onRetry={() => window.location.reload()} />
     )
   }
 
