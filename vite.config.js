@@ -32,7 +32,12 @@ export default defineConfig({
         // Each urlPattern is copied into sw.js as text: write it in full.
         // The FIRST route that matches wins, so member routes come first.
         runtimeCaching: [
-          // ── Feature: <feature> · owner <matric> ──
+          // ── Feature: Opening Hours and Sold Out · owner 2419134 ──
+          {
+            urlPattern: ({ url }) => url.pathname === '/data/opening-hours.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'hours-meta '},
+          },
 
           // ── Feature: <feature> · owner <matric> ──
 
