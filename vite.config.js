@@ -26,15 +26,26 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Precache: every built file, so the app shell open offline globPatterns:  ['**/*.{js,css,html,svg,png,webmanifest}'],
-        // Any page URL  (/shop/abc, /orders) opens offline from index.html... navigateFallback: '/index.html'
-        // ...except /__/auth/ (Firebase Hosting): Google sign-in needs the network navigateFallbackDenylist: [/^\/__\//],
+        // Precache: every built file, so the app shell open offline 
+        globPatterns:  ['**/*.{js,css,html,svg,png,webmanifest}'],
+        // Any page URL  (/shop/abc, /orders) opens offline from index.html... 
+        navigateFallback: '/index.html',
+        // ...except /__/auth/ (Firebase Hosting): Google sign-in needs the network 
+        navigateFallbackDenylist: [/^\/__\//],
         // Each urlPattern is copied into sw.js as text: write it in full.
         // The FIRST route that matches wins, so member routes come first.
         runtimeCaching: [
           // ── Feature: <feature> · owner <matric> ──
 
-          // ── Feature: <feature> · owner <matric> ──
+          // ── Feature: Allergen & Halal · owner 2414362 ──
+        {
+          urlPattern: ({ url }) =>
+            url.pathname === '/data/allergen-halal.json',
+          handler: 'StaleWhileRevalidate',
+          options: {
+            cacheName: 'allergen-halal-data',
+          },
+        },
 
           // ── Feature: <feature> · owner <matric> ──
 

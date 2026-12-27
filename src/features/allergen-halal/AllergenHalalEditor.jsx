@@ -11,20 +11,17 @@ function AllergenHalalEditor({ vendorId, item, onClose }) {
 );
 
   const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
 
-  async function handleSave() {
-    setSaving(true);
+  function handleSave() {
     setError("");
 
-    try {
-      await updateMenuItemAllergens(vendorId, item.id, allergens);
+    updateMenuItemAllergens(vendorId, item.id, allergens)
+      .catch((err) => {
+        console.error("Failed to update allergens:", err);
+        setError(err.message || "Failed to save. Please try again.");
+      });
+
       onClose();
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSaving(false);
-    }
   }
 
   return (

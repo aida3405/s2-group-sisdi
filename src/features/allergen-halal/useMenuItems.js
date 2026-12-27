@@ -9,6 +9,7 @@ function useMenuItems(vendorId) {
     vendorId: null,
     items: [],
     error: null,
+    fromCache: false,
   });
 
   useEffect(() => {
@@ -16,6 +17,7 @@ function useMenuItems(vendorId) {
 
     return onSnapshot(
       menuRef,
+      { includeMetadataChanges: true },
       (snapshot) =>
         setResult({
           vendorId,
@@ -23,10 +25,12 @@ function useMenuItems(vendorId) {
             id: d.id,
             vendorId,
             ...d.data(),
+            pending: d.metadata.hasPendingWrites,
           })),
           error: null,
+          fromCache: snapshot.metadata.fromCache,
         }),
-      (err) => setResult({ vendorId, items: [], error: err.message }),
+      (err) => setResult({ vendorId, items: [], error: err.message, fromCache: false }),
     );
   }, [vendorId]);
 
@@ -35,6 +39,7 @@ function useMenuItems(vendorId) {
     items: loading ? [] : result.items,
     error: loading ? null : result.error,
     loading,
+    fromCache: loading ? false : result.fromCache
   };
 }
 

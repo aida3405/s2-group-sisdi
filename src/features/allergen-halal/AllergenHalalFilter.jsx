@@ -1,8 +1,9 @@
 // Feature: Allergen and Halal Information (Halal Form)
 // Owner: 2414362
-import { ALLERGEN_OPTIONS } from "./AllergenHalalForm.jsx";
+import { useAllergenOptions } from "./useAllergenOptions";
 
 function AllergenHalalFilter({ selectedAllergens, onChange }) {
+  const ALLERGEN_OPTIONS = useAllergenOptions();
   function handleToggle(allergen) {
     const updated = selectedAllergens.includes(allergen)
       ? selectedAllergens.filter((item) => item !== allergen)

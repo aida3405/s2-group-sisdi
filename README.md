@@ -58,4 +58,6 @@ See AI_USAGE.md (each member logs their own entries under their matric).
 | Page URLs (/shop/:id, /orders) | navigateFallback | index.html | Setup lead |
 | /__/auth/ (Google sign-in) | Denylist | Network only | Setup lead |
 | Menu photos | menu-images | CacheFirst | Setup lead |
-| Firestore data | Firestore cache | Cached reads, queued writes | Setup lead |
+| Firestore data | Firestore cache | Cached reads, queued writes | Setup lead |  
+| Allergen options                | allergen-halal-data                |  StaleWhileRevalidate                            | 2414362           |
+| Allergen & Halal menu data | Firestore cache | Cached reads, queued writes | 2414362 |
