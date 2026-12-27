@@ -672,3 +672,6 @@ a.card:hover {
   .nav { flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.95rem; }
   .container { padding: 1rem; }
 }
+
+.offline-banner { margin: 0; padding: 0.6rem 1.5rem; background: #fff7e0;
+  color: #5c4300; border-bottom: 1px solid #e0a800; font-size: 0.9rem; }
