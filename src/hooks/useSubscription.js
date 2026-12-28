@@ -6,16 +6,29 @@ export function useSubscription(subscribe, deps, initial = null) {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
 
+    // Feature: Opening Hours and Sold Out  · 2419134
+    const [fromCache, setFromCache] = useState(false)
+    const [pendingIds, setPendingIds] = useState(() => new Set())
+
     useEffect(() => {
         if (deps.some((d) => d == null)) return //wait until e.g. user.uid exists
         setLoading(true)
         const unsubscribe = subscribe(
             ...deps,
-            (value) => { setData(value); setLoading(false) },
+            (value, meta) => { 
+                setData(value)
+                if (meta) {
+                    setFromCache(Boolean(meta.fromCache))
+                    if (Array.isArray(value)) {
+                        setPendingIds(new Set(value.filter((d) => d?.pending).map((d) => d.id)))
+                    }
+                } 
+                setLoading(false) 
+            },
             (err) => { setError(err.message); setLoading(false) },
         )
         return unsubscribe
     }, deps)
 
-    return { data, loading, error }
+    return { data, loading, error, fromCache, pendingIds }
 }

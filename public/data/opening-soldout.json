@@ -3,10 +3,10 @@
         "open": "Open now",
         "closed": "Closed",
         "available": "Available",
-        "soldout": "Sold out"
+        "soldOut": "Sold out"
     },
     "notes": {
         "offlineHours": "Opening hours updates are queued on this device until you reconnect.",
-        "offlineSoldOut": "Sold out changes aplly locally first and sync when online."
+        "offlineSoldOut": "Sold out changes apply locally first and sync when online."
     }
 }
