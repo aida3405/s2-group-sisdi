@@ -26,6 +26,12 @@ function MenuItemCard({ item }) {
       {/* Feature: Allergen and Halal Information */}
       <AllergenBadges item={item} />
 
+      {item.pending && (
+        <p className="muted" role="status">
+          Waiting to send
+        </p>
+      )}
+
       <p className="price">RM {item.price.toFixed(2)}</p>
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
         <button className="btn" disabled={!canOrder} onClick={() => addToCart(item)}>
