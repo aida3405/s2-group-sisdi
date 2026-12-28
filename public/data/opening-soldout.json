@@ -1,0 +1,12 @@
+{
+    "labels": {
+        "open": "Open now",
+        "closed": "Closed",
+        "available": "Available",
+        "soldOut": "Sold out"
+    },
+    "notes": {
+        "offlineHours": "Opening hours updates are queued on this device until you reconnect.",
+        "offlineSoldOut": "Sold out changes apply locally first and sync when online."
+    }
+}

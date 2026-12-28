@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToMenu, addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
+/*2419134-Opening Hours and Sold Out*/
 import { useOpeningHours } from '../features/opening-soldout/useOpeningHours.js'
+import { useOpeningHoursMeta } from '../features/opening-soldout/useOpeningHoursMeta.js'
 import AllergenHalalForm from '../features/allergen-halal/AllergenHalalForm.jsx'
 import AllergenHalalEditor from '../features/allergen-halal/AllergenHalalEditor.jsx'
 import AllergenHalalVendorInfo from '../features/allergen-halal/AllergenHalalVendorInfo.jsx'
@@ -9,8 +11,10 @@ import AllergenHalalVendorInfo from '../features/allergen-halal/AllergenHalalVen
 const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: '' }
 
 function MenuManager({ vendorId }) {
-    const { data: menu } = useSubscription(subscribeToMenu, [vendorId], []) //3 to pass as argument to subscribeToMenu in vendors.js
+    const { data: menu, fromCache, pendingIds } = useSubscription(subscribeToMenu, [vendorId], []) //3 to pass as argument to subscribeToMenu in vendors.js
+    /*2419134-Opening Hours and Sold Out*/
     const { toggleItemSoldOut } = useOpeningHours(vendorId)
+    const meta = useOpeningHoursMeta()
     const [values, setValues] = useState(EMPTY)
     const [error, setError] = useState('')
     const [allergenHalalFormKey, setAllergenHalalFormKey] = useState(0);
@@ -46,22 +50,27 @@ function MenuManager({ vendorId }) {
             </div>
         )}
             <ul className="card cart-list">
+                {fromCache && <li className="cache-note">Saved copy from your last visit.</li>}
                 {menu.map((item) => {
+                    /*2419134-Opening Hours and Sold Out*/
                     const isSoldOut = Boolean(item.soldOut) || item.available === false
                     const isAvailable = !isSoldOut
+                    const isPending = Boolean(item.pending) || pendingIds.has(item.id) 
 
                     return (
                     <li key={item.id} className="cart-line">
                         <p className="cart-name">{item.name} · RM {Number(item.price).toFixed(2)}</p>
+                        {/*2419134-Opening Hours and Sold Out*/}
+                        {isPending && <small className="pending-note">Waiting to send</small>}
                         <label>
                             <input type="checkbox" checked={isAvailable} onChange={ (e) =>
                                 toggleItemSoldOut(item.id, !e.target.checked)} />
-                                Available
+                                {meta.labels.available}
                         </label>
                         <label>
                             <input type="checkbox" checked={isSoldOut} onChange={ (e) =>
                                 toggleItemSoldOut(item.id, e.target.checked)} />
-                                Sold out
+                                {meta.labels.soldOut}
                         </label>
                         <button type="button" className="link danger" onClick={() =>
                             deleteMenuItem(vendorId, item.id)}>Delete</button>

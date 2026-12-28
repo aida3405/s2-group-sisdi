@@ -26,16 +26,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Precache: every built file, so the app shell open offline globPatterns:  ['**/*.{js,css,html,svg,png,webmanifest}'],
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
-        // Any page URL  (/shop/abc, /orders) opens offline from index.html... navigateFallback: '/index.html'
         navigateFallback: '/index.html',
-        // ...except /__/auth/ (Firebase Hosting): Google sign-in needs the network navigateFallbackDenylist: [/^\/__\//],
         navigateFallbackDenylist: [/^\/__\//],
-        // Each urlPattern is copied into sw.js as text: write it in full.
-        // The FIRST route that matches wins, so member routes come first.
         runtimeCaching: [
-          // ── Feature: <feature> · owner <matric> ──
+          // ── Feature: Opening Hours and Sold Out · owner 2419134 ──
+          {
+            urlPattern: ({ url }) => url.pathname === '/data/opening-soldout.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'hours-meta'},
+          },
 
           // ── Feature: <feature> · owner <matric> ──
 
@@ -44,6 +44,13 @@ export default defineConfig({
           // ── Feature: <feature> · owner <matric> ──
 
           // ── Feature: <feature> · owner <matric> ──
+
+          // ── App: Skip Workbox cache for Firestore WebChannel connectivity probes ──
+          {
+            urlPattern: ({ url }) =>
+              url.origin === 'https://www.google.com' && url.pathname === '/images/cleardot.gif',
+            handler: 'NetworkOnly',
+          },
 
            // ── App: menu photos (links to other sites) · Setup lead ──
            {
