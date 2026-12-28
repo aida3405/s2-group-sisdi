@@ -21,7 +21,18 @@ export function subscribeToVendor(vendorId, onData, onError) {
 
 export function subscribeToMyVendor(uid, onData, onError) {
     const q = query(collection(db, 'vendors'), where('ownerUid', '==', uid))
-    return onSnapshot(q, (s) => onData(list(s)[0] ?? null), onError)
+    return onSnapshot(
+        q, 
+        { includeMetadataChanges: true },
+        (s) => {
+            const docSnap = s.docs[0]
+            const vendor = docSnap
+                ? { id: docSnap.id, ...docSnap.data(), pending:docSnap.metadata.hasPendingWrites }
+                : null
+            onData(vendor, { fromCache: s.metadata.fromCache })
+        }, 
+        onError,
+    )
 }
 
 export function subscribeToPendingVendors(onData, onError) {
@@ -49,11 +60,15 @@ export const setVendorOpen = (vendorId, isOpen) => updateDoc(doc(db, 'vendors', 
 //menus are subcollection: vendors/{vendorId}/menu/{itemId}
 export function subscribeToMenu(vendorId, onData, onError) {
     const menuRef = collection(db, 'vendors', vendorId, 'menu')
-
-    // TODO 1: copy subscribeToVendors, but listen to collection(db, 'vendors', vendorId, 'menu')
-    // Hint: map each doc to ({ id: d.id, vendorId, ...d.data() }) so the cart knows the vendor.
     return onSnapshot(
-        menuRef, (snapshot) => onData(snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))),
+        menuRef, 
+        {includeMetadataChanges: true },
+        (snapshot) => {
+            const items = snapshot.docs.map((d) => ({ 
+                id: d.id, vendorId, ...d.data(), pending: d.metadata.hasPendingWrites,
+            }))
+            onData(items, { fromCache: snapshot.metadata.fromCache })
+        },
         onError,
     )
 }

@@ -94,6 +94,9 @@ export function useOpeningHours(vendorId) {
     const [isOpenFlag, setIsOpenFlag] = useState(true)
     const [now, setNow] = useState(new Date())
     const [loading, setLoading] = useState(Boolean(vendorId))
+    const [fromCache, setFromCache] = useState(false)
+    const [pending, setPending] = useState(false)
+    const [error, setError] = useState('')
 
     //update current time every second
     useEffect(() => {
@@ -112,7 +115,11 @@ export function useOpeningHours(vendorId) {
 
         const shopRef = doc(db, 'vendors', vendorId)
         const unsubscribe = onSnapshot(
-            shopRef, (snap) => {
+            shopRef, 
+            { includeMetadataChanges: true },
+            (snap) => {
+                setFromCache(snap.metadata.fromCache)
+                setPending(snap.metadata.hasPendingWrites)
                 if (snap.exists()) {
                     const data = snap.data()
                     setOpenHours(data.openHours ?? null)
@@ -120,9 +127,10 @@ export function useOpeningHours(vendorId) {
                 }
                 setLoading(false)
             },
-            () => {
+            (err) => {
+                setError(err.code || err.message)
                 setLoading(false)
-            },
+            }
         )
         return() => unsubscribe()
     }, [vendorId])
@@ -131,7 +139,7 @@ export function useOpeningHours(vendorId) {
     const isOpen = isVendorOpenNow(openHours, now, isOpenFlag)
 
     //saves updated opening hours
-    async function saveOpeningHours(nextHours) {
+    function saveOpeningHours(nextHours) {
         if (!vendorId) return
         const shopRef = doc(db, 'vendors', vendorId)
         const formatted = normalizeOpenHoursString(nextHours)
@@ -141,22 +149,26 @@ export function useOpeningHours(vendorId) {
             updates.isOpen = ! nextHours.isClosed
         }
 
-        await updateDoc(shopRef, updates)
+        updateDoc(shopRef, updates).catch((err) => {
+            setError(err.code || err.message)
+        })
     }
 
     //updates sold-out status
-    async function toggleItemSoldOut(itemId, nextSoldout) {
+    function toggleItemSoldOut(itemId, nextSoldout) {
         if (!vendorId || !itemId) return
         const itemRef = doc(db, 'vendors', vendorId, 'menu', itemId)
         const soldOut = Boolean(nextSoldout)
-        await updateDoc(itemRef, {
+        updateDoc(itemRef, {
             soldOut,
             available: !soldOut,
+        }).catch((err) => {
+            setError(err.code || err.message)
         })
     }
 
     return {
         openHours, isOpen, isOpenFlag, now, formattedHours: formatOpeningHours(openHours, isOpenFlag),
-        loading, saveOpeningHours, toggleItemSoldOut
+        loading, fromCache, pending, error, saveOpeningHours, toggleItemSoldOut
     }
 }
