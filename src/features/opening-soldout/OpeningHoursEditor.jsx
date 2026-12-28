@@ -1,3 +1,4 @@
+// Feature: Opening Hours and Sold Out  · 2419134
 import { useEffect, useState } from 'react'
 import { useOpeningHours } from './useOpeningHours.js'
 import OpeningHoursBadge from './OpeningHoursBadge.jsx'
@@ -16,7 +17,7 @@ function to24hInput(time12, fallback) {
 }
 
 function OpeningHoursEditor({ vendorId }) {
-    const { openHours, isOpenFlag, loading, saveOpeningHours } = useOpeningHours(vendorId)
+    const { openHours, isOpenFlag, loading, pending, error, saveOpeningHours } = useOpeningHours(vendorId)
     const [open, setOpen] = useState('08:00')
     const [close, setClose] = useState('22:00')
     const [isClosed, setIsClosed] = useState(false)
@@ -48,8 +49,8 @@ function OpeningHoursEditor({ vendorId }) {
         setMessage('')
         try {
             const nextValue = {open, close, isClosed}
-            await saveOpeningHours(nextValue)
-            setMessage('Opening hours updated.')
+            saveOpeningHours(nextValue)
+            setMessage('Opening hours saved locally (syncs when online).')
         } catch (err) {
             setMessage(err.message || 'Failed to update opening hours.')
         } finally {
@@ -64,6 +65,7 @@ function OpeningHoursEditor({ vendorId }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <h3>Vendor Opening Hours</h3>
                 <OpeningHoursBadge openHours={{ open, close, isClosed }} fallbackIsOpen={!isClosed} />
+                {pending && <small className="pending-note">Waiting to send</small>}
             </div>
 
             <form onSubmit={handleSubmit}>
@@ -85,6 +87,7 @@ function OpeningHoursEditor({ vendorId }) {
                 </button>
 
                 {message && <p className="muted" style={{ marginTop: '0.5rem' }}>{message}</p>}
+                {error && <p className="field-error" role="alert">{error}</p>}
             </form>
         </section>
     )

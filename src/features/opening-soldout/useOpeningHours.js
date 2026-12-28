@@ -141,6 +141,7 @@ export function useOpeningHours(vendorId) {
     //saves updated opening hours
     function saveOpeningHours(nextHours) {
         if (!vendorId) return
+        setError('')
         const shopRef = doc(db, 'vendors', vendorId)
         const formatted = normalizeOpenHoursString(nextHours)
         const updates = { openHours: formatted }
@@ -157,6 +158,7 @@ export function useOpeningHours(vendorId) {
     //updates sold-out status
     function toggleItemSoldOut(itemId, nextSoldout) {
         if (!vendorId || !itemId) return
+        setError('')
         const itemRef = doc(db, 'vendors', vendorId, 'menu', itemId)
         const soldOut = Boolean(nextSoldout)
         updateDoc(itemRef, {
