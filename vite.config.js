@@ -37,7 +37,15 @@ export default defineConfig({
             options: { cacheName: 'hours-meta'},
           },
 
-          // ── Feature: <feature> · owner <matric> ──
+          // ── Feature: Allergen & Halal · owner 2414362 ──
+        {
+          urlPattern: ({ url }) =>
+            url.pathname === '/data/allergen-halal.json',
+          handler: 'StaleWhileRevalidate',
+          options: {
+            cacheName: 'allergen-halal-data',
+          },
+        },
 
           // ── Feature: <feature> · owner <matric> ──
 

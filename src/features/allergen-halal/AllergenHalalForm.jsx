@@ -2,25 +2,13 @@
 // Owner: 2414362
 
 import { useState } from "react";
+import { useAllergenOptions } from "./useAllergenOptions";
 
-export const ALLERGEN_OPTIONS = [
-  "Gluten",
-  "Milk",
-  "Eggs",
-  "Peanuts",
-  "Almonds, Cashews, etc.",
-  "Soy",
-  "Fish",
-  "Prawns & Shrimp",
-  "Crab & Lobster",
-  "Squid, Clams & Oysters",
-  "Sesame",
-  "Mustard",
-  "Celery",
-  "Sulphites",
-];
+
 
 function AllergenHalalForm({ onChange, initialValue, showHalal = true }) {
+  const ALLERGEN_OPTIONS = useAllergenOptions();
+  
   const [halal, setHalal] = useState(
     initialValue?.halal == null ? "" : String(initialValue.halal),
   );

@@ -16,7 +16,7 @@ import useMenuItems from '../features/allergen-halal/useMenuItems.js'
 function VendorPage() {
   const { id } = useParams()
   const { vendor, loading, error } = useVendor(id)
-  const { items: menu, loading: menuLoading, error: menuError } = useMenuItems(id)
+  const { items: menu, loading: menuLoading, error: menuError, fromCache: menuFromCache } = useMenuItems(id)
   const { data: orders = [] } = useSubscription(
     subscribeToOrdersByVendor,
     [id],
@@ -62,6 +62,12 @@ function VendorPage() {
         <Link to="/">← All vendors</Link>
       </p>
       <h2 className="section-title">{vendor.name}</h2>
+
+      {menuFromCache && (
+        <p className="cache-note">
+          Saved copy from your last visit.
+        </p>
+      )}
       <QueueEstimator waitTime={waitTime} />
       <div
         style={{
