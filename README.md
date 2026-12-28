@@ -59,3 +59,5 @@ See AI_USAGE.md (each member logs their own entries under their matric).
 | /__/auth/ (Google sign-in) | Denylist | Network only | Setup lead |
 | Menu photos | menu-images | CacheFirst | Setup lead |
 | Firestore data | Firestore cache | Cached reads, queued writes | Setup lead |
+| Opening hours & sold out labels | hours-meta | StaleWithRevalidate | 2419134 | 
+| Opening hours & sold out menu data | Firestore cache | Cached reads, queued writes | 2419134 | 
