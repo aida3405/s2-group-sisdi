@@ -1,3 +1,5 @@
+// Feature: Favourites management
+// Owner: 2416264
 import { useEffect, useState } from 'react'
 import { useAuth } from '../../hooks/useAuth.js'
 import {
