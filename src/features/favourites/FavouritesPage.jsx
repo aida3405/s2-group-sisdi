@@ -1,3 +1,6 @@
+// Feature: Favourites management
+// Owner: 2416264
+
 import { Link } from 'react-router'
 import { useFavourites } from './useFavourites.js'
 import { useCart } from '../../hooks/useCart.js'
