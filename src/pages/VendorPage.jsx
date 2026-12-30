@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
@@ -10,6 +9,7 @@ import { subscribeToOrdersByVendor } from '../services/orders.js'
 import { useSubscription } from '../hooks/useSubscription.js'
 import { estimateWaitTime } from '../features/queue-estimator/queueEstimator.js'
 import ShopReviews from '../features/rating-review/ShopReviews.jsx'
+import useAllergenFilter from '../features/allergen-halal/useAllergenFilter.js'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -20,17 +20,11 @@ function VendorPage() {
     [id],
     [],
   )
-  const [selectedAllergens, setSelectedAllergens] = useState(() => {
-    const saved = localStorage.getItem('selectedAllergens')
-    return saved ? JSON.parse(saved) : []
-  })
-
-  useEffect(() => {
-    localStorage.setItem(
-      'selectedAllergens',
-      JSON.stringify(selectedAllergens),
-    )
-  }, [selectedAllergens])
+  const {
+    selectedAllergens,
+    setSelectedAllergens,
+    filterMenuItems,
+  } = useAllergenFilter()
 
   if (loading) return <Loading />;
   if (error) {
@@ -56,10 +50,7 @@ function VendorPage() {
     vendorOwnerUid: vendor.ownerUid ?? null,
   }))
 
-  const filteredItems = items.filter(
-    (item) =>
-      !item.allergens?.some((allergen) => selectedAllergens.includes(allergen)),
-  )
+  const filteredItems = filterMenuItems(items)
 
   const waitTime = estimateWaitTime(orders, vendor.prepMinutes ?? 5)
 

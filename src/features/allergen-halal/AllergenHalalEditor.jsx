@@ -6,10 +6,9 @@ import AllergenHalalForm from "./AllergenHalalForm.jsx";
 import { updateMenuItemAllergens } from "../../services/vendors.js";
 
 function AllergenHalalEditor({ vendorId, item, onClose }) {
-  const [allergenInfo, setAllergenInfo] = useState({
-    halal: item.halal ?? null,
-    allergens: item.allergens ?? [],
-  });
+  const [allergens, setAllergens] = useState(
+    item.allergens ?? []
+);
 
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -19,7 +18,7 @@ function AllergenHalalEditor({ vendorId, item, onClose }) {
     setError("");
 
     try {
-      await updateMenuItemAllergens(vendorId, item.id, allergenInfo.allergens);
+      await updateMenuItemAllergens(vendorId, item.id, allergens);
       onClose();
     } catch (err) {
       setError(err.message);
@@ -33,8 +32,8 @@ function AllergenHalalEditor({ vendorId, item, onClose }) {
       <h3>Edit Allergens: {item.name}</h3>
 
       <AllergenHalalForm
-        initialValue={allergenInfo}
-        onChange={setAllergenInfo}
+        initialValue={{ allergens }}
+        onChange={(value) => setAllergens(value.allergens)}
         showHalal={false}
       />
 
