@@ -3,7 +3,7 @@
 
 import AllergenHalalDropdown from "./AllergenHalalDropdown.jsx";
 
-function AllergenHalalVendorInfo({ vendorId, item, onEdit }) {
+function AllergenHalalVendorInfo({ vendorId, item, onEdit, isPending }) {
   return (
     <div className="vendor-food-info">
       <AllergenHalalDropdown vendorId={vendorId} item={item} />
@@ -33,6 +33,7 @@ function AllergenHalalVendorInfo({ vendorId, item, onEdit }) {
             Edit
           </button>
         </div>
+        {isPending && (<small className="pending-note">Waiting to send</small>)}
       </div>
     </div>
   );

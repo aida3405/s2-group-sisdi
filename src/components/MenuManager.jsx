@@ -39,7 +39,8 @@ function MenuManager({ vendorId }) {
     return (
         <div className="dash-grid">
         {editingItem && (
-            <div className="modal-overlay">
+            <div 
+            className="modal-overlay">
             <div className="modal-content">
                 <AllergenHalalEditor
                 vendorId={vendorId}
@@ -61,7 +62,7 @@ function MenuManager({ vendorId }) {
                     <li key={item.id} className="cart-line">
                         <p className="cart-name">{item.name} · RM {Number(item.price).toFixed(2)}</p>
                         {/*2419134-Opening Hours and Sold Out*/}
-                        {isPending && <small className="pending-note">Waiting to send</small>}
+                        
                         <label>
                             <input type="checkbox" checked={isAvailable} onChange={ (e) =>
                                 toggleItemSoldOut(item.id, !e.target.checked)} />
@@ -80,6 +81,7 @@ function MenuManager({ vendorId }) {
                             vendorId={vendorId}
                             item={item}
                             onEdit={setEditingItem}
+                            isPending={isPending}
                         />
                     </li>
                     )
