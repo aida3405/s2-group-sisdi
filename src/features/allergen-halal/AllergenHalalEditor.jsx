@@ -6,22 +6,19 @@ import AllergenHalalForm from "./AllergenHalalForm.jsx";
 import { updateMenuItemAllergens } from "../../services/vendors.js";
 
 function AllergenHalalEditor({ vendorId, item, onClose }) {
-  const [allergens, setAllergens] = useState(
-    item.allergens ?? []
-);
+  const [allergens, setAllergens] = useState(item.allergens ?? []);
 
-  const [error, setError] = useState("");
-
-  function handleSave() {
-    setError("");
-
-    updateMenuItemAllergens(vendorId, item.id, allergens)
-      .catch((err) => {
-        console.error("Failed to update allergens:", err);
-        setError(err.message || "Failed to save. Please try again.");
-      });
+  async function handleSave() {
+    try {
+      await updateMenuItemAllergens(vendorId, item.id, allergens);
 
       onClose();
+    } catch (err) {
+      console.error("Failed to update allergens:", err);
+      window.alert(
+        `Failed to save allergens: ${err.message || "Please try again."}`,
+      );
+    }
   }
 
   return (
@@ -34,25 +31,13 @@ function AllergenHalalEditor({ vendorId, item, onClose }) {
         showHalal={false}
       />
 
-      {error && <p className="field-error">{error}</p>}
-
       <div className="editor-actions">
-        <button
-          type="button"
-          className="btn cancel-btn"
-          onClick={onClose}
-          disabled={saving}
-        >
+        <button type="button" className="btn cancel-btn" onClick={onClose}>
           Cancel
         </button>
 
-        <button
-          type="button"
-          className="btn"
-          onClick={handleSave}
-          disabled={saving}
-        >
-          {saving ? "Saving..." : "Save Changes"}
+        <button type="button" className="btn" onClick={handleSave}>
+          Save Changes
         </button>
       </div>
     </div>
