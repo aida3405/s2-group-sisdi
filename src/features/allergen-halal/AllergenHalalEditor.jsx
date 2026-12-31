@@ -5,20 +5,19 @@ import { useState } from "react";
 import AllergenHalalForm from "./AllergenHalalForm.jsx";
 import { updateMenuItemAllergens } from "../../services/vendors.js";
 
+
 function AllergenHalalEditor({ vendorId, item, onClose }) {
   const [allergens, setAllergens] = useState(
     item.allergens ?? []
 );
 
-  const [error, setError] = useState("");
-
   function handleSave() {
-    setError("");
-
     updateMenuItemAllergens(vendorId, item.id, allergens)
       .catch((err) => {
         console.error("Failed to update allergens:", err);
-        setError(err.message || "Failed to save. Please try again.");
+        window.alert(
+          `Failed to save allergens: ${err.message || "Please try again."}`
+        );
       });
 
       onClose();
@@ -34,14 +33,11 @@ function AllergenHalalEditor({ vendorId, item, onClose }) {
         showHalal={false}
       />
 
-      {error && <p className="field-error">{error}</p>}
-
       <div className="editor-actions">
         <button
           type="button"
           className="btn cancel-btn"
           onClick={onClose}
-          disabled={saving}
         >
           Cancel
         </button>
@@ -50,9 +46,8 @@ function AllergenHalalEditor({ vendorId, item, onClose }) {
           type="button"
           className="btn"
           onClick={handleSave}
-          disabled={saving}
         >
-          {saving ? "Saving..." : "Save Changes"}
+          Save
         </button>
       </div>
     </div>

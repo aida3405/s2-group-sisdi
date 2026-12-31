@@ -75,7 +75,7 @@ function MenuManager({ vendorId }) {
                         <button type="button" className="link danger" onClick={() =>
                             deleteMenuItem(vendorId, item.id)}>Delete</button>
                      
-                        {/* Halal and allergen section */}
+                        {/* 2414362 Halal and allergen section */}
                         <AllergenHalalVendorInfo
                             vendorId={vendorId}
                             item={item}
@@ -93,7 +93,7 @@ function MenuManager({ vendorId }) {
                         onChange={handleChange} />
                 ))}
         
-                {/* Feature: Allergen and Halal Information */}
+                {/* Feature: 2414362 Allergen and Halal Information */}
                 <AllergenHalalForm
                     key={allergenHalalFormKey}
                     onChange={setAllergenHalalInfo}
