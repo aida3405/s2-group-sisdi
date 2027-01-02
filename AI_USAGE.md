@@ -25,3 +25,4 @@
 | Matric Number | AI Tool | Purpose of AI Usage |
 | ------------- | ------- | ------------------- |
 | 2414362 | ChatGPT | Help me understand the PWA requirements, help me implement the caching for allergen option , test the offline behaviour and debug the Vendor Page error caused by changing the ALLERGEN_OPTIONS constant into a custom hook  |
+| 2419452 | Copilot | Help me implement and test offline support for Queue Estimator, including saving the last waiting time in localStorage, displaying cached estimates when offline, and debugging the Firestore data. |
