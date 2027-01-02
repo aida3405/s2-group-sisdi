@@ -21,17 +21,22 @@ function favouriteDoc(uid, itemId) {
 
 export function subscribeToFavourites(uid, onData, onError) {
   if (!uid) {
-    onData([])
+    onData([], { fromCache: false })
     return () => {}
   }
 
   return onSnapshot(
     favouritesCol(uid),
+    { includeMetadataChanges: true },
     (snapshot) => {
       const items = snapshot.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
+        .map((d) => ({
+          id: d.id,
+          ...d.data(),
+          pending: d.metadata.hasPendingWrites,
+        }))
         .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
-      onData(items)
+      onData(items, { fromCache: snapshot.metadata.fromCache })
     },
     onError,
   )
