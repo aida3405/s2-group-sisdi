@@ -1,38 +1,44 @@
-import { Link, useParams } from 'react-router'
-import { useVendor } from '../hooks/useVendor.js'
-import MenuList from '../components/MenuList.jsx'
-import { Loading, ErrorMessage } from '../components/Status.jsx'
-import OpeningHoursBadge from '../features/opening-soldout/OpeningHoursBadge.jsx'
-import AllergenHalalFilter from '../features/allergen-halal/AllergenHalalFilter.jsx'
-import QueueEstimator from '../features/queue-estimator/QueueEstimator.jsx'
-import { subscribeToOrdersByVendor } from '../services/orders.js'
-import { useSubscription } from '../hooks/useSubscription.js'
-import { estimateWaitTime } from '../features/queue-estimator/queueEstimator.js'
-import ShopReviews from '../features/rating-review/ShopReviews.jsx'
-import useAllergenFilter from '../features/allergen-halal/useAllergenFilter.js'
-import useMenuItems from '../features/allergen-halal/useMenuItems.js'
+import { Link, useParams } from "react-router";
+import { useVendor } from "../hooks/useVendor.js";
+import MenuList from "../components/MenuList.jsx";
+import { Loading, ErrorMessage } from "../components/Status.jsx";
+import OpeningHoursBadge from "../features/opening-soldout/OpeningHoursBadge.jsx";
+import AllergenHalalFilter from "../features/allergen-halal/AllergenHalalFilter.jsx";
+import QueueEstimator from "../features/queue-estimator/QueueEstimator.jsx";
+import { useQueueEstimate } from "../features/queue-estimator/useQueueEstimate.js";
+import ShopReviews from "../features/rating-review/ShopReviews.jsx";
+import useAllergenFilter from "../features/allergen-halal/useAllergenFilter.js";
+import useMenuItems from "../features/allergen-halal/useMenuItems.js";
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
-  const { id } = useParams()
-  const { vendor, loading, error } = useVendor(id)
-  const { items: menu, loading: menuLoading, error: menuError, fromCache: menuFromCache } = useMenuItems(id)
-  const { data: orders = [] } = useSubscription(
-    subscribeToOrdersByVendor,
-    [id],
-    [],
-  )
+  const { id } = useParams();
+  const { vendor, loading, error } = useVendor(id);
   const {
-    selectedAllergens,
-    setSelectedAllergens,
-    filterMenuItems,
-  } = useAllergenFilter()
+    items: menu,
+    loading: menuLoading,
+    error: menuError,
+    fromCache: menuFromCache,
+  } = useMenuItems(id);
+
+  const { waitTime, isOffline } = useQueueEstimate(
+    id,
+    vendor?.activeOrderCount,
+    vendor?.prepMinutes,
+    vendor != null,
+  );
+
+  const { selectedAllergens, setSelectedAllergens, filterMenuItems } =
+    useAllergenFilter();
 
   if (loading || menuLoading) return <Loading />;
   if (error || menuError) {
     return (
-      <ErrorMessage message={error || menuError} onRetry={() => window.location.reload()} />
-    )
+      <ErrorMessage
+        message={error || menuError}
+        onRetry={() => window.location.reload()}
+      />
+    );
   }
 
   if (!vendor) {
@@ -50,11 +56,9 @@ function VendorPage() {
     ...item,
     vendorName: vendor.name,
     vendorOwnerUid: vendor.ownerUid ?? null,
-  }))
+  }));
 
-  const filteredItems = filterMenuItems(items)
-
-  const waitTime = estimateWaitTime(orders, vendor.prepMinutes ?? 5)
+  const filteredItems = filterMenuItems(items);
 
   return (
     <section>
@@ -64,19 +68,17 @@ function VendorPage() {
       <h2 className="section-title">{vendor.name}</h2>
 
       {menuFromCache && (
-        <p className="cache-note">
-          Saved copy from your last visit.
-        </p>
+        <p className="cache-note">Saved copy from your last visit.</p>
       )}
-      <QueueEstimator waitTime={waitTime} />
+      <QueueEstimator waitTime={waitTime} isOffline={isOffline} />
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          flexWrap: 'wrap',
-          marginTop: '0.5rem',
-          marginBottom: '1rem',
+          display: "flex",
+          alignItems: "center",
+          gap: "0.75rem",
+          flexWrap: "wrap",
+          marginTop: "0.5rem",
+          marginBottom: "1rem",
         }}
       >
         <p className="muted" style={{ margin: 0 }}>
@@ -98,7 +100,7 @@ function VendorPage() {
       {/*2418900 - Rating and Reviews */}
       <ShopReviews vendorId={vendor.id} />
     </section>
-  )
+  );
 }
 
-export default VendorPage
+export default VendorPage;

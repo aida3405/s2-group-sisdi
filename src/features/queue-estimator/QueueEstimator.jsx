@@ -1,7 +1,9 @@
 // Feature: Queue Estimator
 // Owner: 2419452
 
-function QueueEstimator({ waitTime }) {
+function QueueEstimator({ waitTime, isOffline = false }) {
+  const hasEstimate = Number.isFinite(waitTime);
+
   return (
     <div
       style={{
@@ -14,10 +16,21 @@ function QueueEstimator({ waitTime }) {
         marginBottom: "1rem",
         border: "1px solid #7dd3fc",
       }}
+      role="status"
     >
-      ⏱ Estimated waiting time: About {waitTime} minutes
+      {hasEstimate
+        ? `⏱ Estimated waiting time: About ${waitTime} minutes`
+        : "⏱ Waiting time unavailable"}
+
+      {isOffline && (
+        <span
+          style={{ display: "block", fontSize: "0.85rem", marginTop: "0.3rem" }}
+        >
+          Offline · Last saved estimate
+        </span>
+      )}
     </div>
-  )
+  );
 }
 
-export default QueueEstimator
+export default QueueEstimator;
