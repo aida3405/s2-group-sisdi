@@ -47,8 +47,15 @@ export default defineConfig({
           },
         },
 
-          // ── Feature: <feature> · owner <matric> ──
-
+          // ── Feature: Favourites · owner 2416264 ──
+          {
+            urlPattern: ({ url }) => url.pathname === '/data/favourites.json',
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'favourites-data',
+            },
+          },
+          
           // ── Feature: <feature> · owner <matric> ──
 
           // ── Feature: <feature> · owner <matric> ──

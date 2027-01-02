@@ -1,12 +1,28 @@
 // Feature: Favourites management
 // Owner: 2416264
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useFavourites } from './useFavourites.js'
 import { useCart } from '../../hooks/useCart.js'
 
 function FavouritesPage() {
-  const { favourites, loading, moveFavourite, removeFavouriteItem } = useFavourites()
+  const {
+    favourites,
+    fromCache,
+    syncError,
+    loading,
+    moveFavourite,
+    removeFavouriteItem,
+  } = useFavourites()
   const { addToCart } = useCart()
+  const [tips, setTips] = useState([])
+
+  useEffect(() => {
+    fetch('/data/favourites.json')
+      .then((res) => (res.ok ? res.json() : { items: [] }))
+      .then((data) => setTips(Array.isArray(data.items) ? data.items : []))
+      .catch(() => setTips([]))
+  }, [])
 
   function handleReorderToCart(fav) {
     addToCart({
@@ -25,6 +41,26 @@ function FavouritesPage() {
       <p className="muted">
         Arrange your go-to items in order and re-add them to your cart in one click.
       </p>
+
+      {fromCache && (
+        <p className="cache-note">Saved copy from your last visit.</p>
+      )}
+
+      {syncError && (
+        <p className="field-error" role="alert">
+          Could not sync favourites: {syncError}
+        </p>
+      )}
+
+      {tips.length > 0 && (
+        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
+          {tips.map((tip) => (
+            <span key={tip} className="tag">
+              {tip}
+            </span>
+          ))}
+        </div>
+      )}
 
       {loading ? (
         <p className="muted">Loading favourites...</p>
@@ -55,6 +91,9 @@ function FavouritesPage() {
                   #{index + 1} {fav.name}
                 </h3>
                 <p className="price">RM {Number(fav.price ?? 0).toFixed(2)}</p>
+                {fav.pending && (
+                  <small className="pending-note">Waiting to send</small>
+                )}
               </div>
 
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>

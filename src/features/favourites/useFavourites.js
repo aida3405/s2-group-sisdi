@@ -12,11 +12,14 @@ import {
 export function useFavourites() {
   const { user } = useAuth()
   const [favourites, setFavourites] = useState([])
+  const [fromCache, setFromCache] = useState(false)
+  const [syncError, setSyncError] = useState('')
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     if (!user?.uid) {
       setFavourites([])
+      setFromCache(false)
       setLoading(false)
       return
     }
@@ -24,11 +27,13 @@ export function useFavourites() {
     setLoading(true)
     const unsubscribe = subscribeToFavourites(
       user.uid,
-      (items) => {
+      (items, meta = {}) => {
         setFavourites(items)
+        setFromCache(Boolean(meta.fromCache))
         setLoading(false)
       },
-      () => {
+      (err) => {
+        setSyncError(err?.code || err?.message || 'sync-error')
         setLoading(false)
       },
     )
@@ -40,12 +45,15 @@ export function useFavourites() {
     return favourites.some((fav) => fav.id === itemId)
   }
 
-  async function handleToggleFavourite(item) {
+  function handleToggleFavourite(item) {
     if (!user?.uid || !item?.id) return
-    await toggleFavourite(user.uid, item, favourites)
+    setSyncError('')
+    toggleFavourite(user.uid, item, favourites).catch((err) => {
+      setSyncError(err?.code || err?.message || 'toggle-failed')
+    })
   }
 
-  async function moveFavourite(index, direction) {
+  function moveFavourite(index, direction) {
     if (!user?.uid) return
     const targetIndex = index + direction
     if (targetIndex < 0 || targetIndex >= favourites.length) return
@@ -54,16 +62,24 @@ export function useFavourites() {
     const [moved] = updated.splice(index, 1)
     updated.splice(targetIndex, 0, moved)
     setFavourites(updated)
-    await reorderFavourites(user.uid, updated)
+    setSyncError('')
+    reorderFavourites(user.uid, updated).catch((err) => {
+      setSyncError(err?.code || err?.message || 'reorder-failed')
+    })
   }
 
-  async function removeFavouriteItem(itemId) {
+  function removeFavouriteItem(itemId) {
     if (!user?.uid || !itemId) return
-    await removeFavourite(user.uid, itemId)
+    setSyncError('')
+    removeFavourite(user.uid, itemId).catch((err) => {
+      setSyncError(err?.code || err?.message || 'remove-failed')
+    })
   }
 
   return {
     favourites,
+    fromCache,
+    syncError,
     loading,
     isFavourite,
     handleToggleFavourite,
