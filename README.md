@@ -47,3 +47,19 @@ See AI_USAGE.md (each member logs their own entries under their matric).
 
 <!-- Rules: every member's matric must be in the Members table (the status check reads it).
      Matric numbers and test emails only: no names, phone numbers, real emails or passwords. -->
+
+## Offline behaviour (v1.1)
+
+| What                               | Handled by          | Strategy / behaviour              | Owner      |
+| ---------------------------------- | ------------------- | --------------------------------- | ---------- |
+| App shell (HTML, JS, CSS, icons)   | Precache            | Precache                          | Setup lead |
+| Page URLs (/shop/:id, /orders)     | navigateFallback    | index.html                        | Setup lead |
+| /\_\_/auth/ (Google sign-in)       | Denylist            | Network only                      | Setup lead |
+| Menu photos                        | menu-images         | CacheFirst                        | Setup lead |
+| Firestore data                     | Firestore cache     | Cached reads, queued writes       | Setup lead |
+| Opening hours & sold out labels    | hours-meta          | StaleWithRevalidate               | 2419134    |
+| Opening hours & sold out menu data | Firestore cache     | Cached reads, queued writes       | 2419134    |
+| Allergen options                   | allergen-halal-data | StaleWhileRevalidate              | 2414362    |
+| Allergen & Halal menu data         | Firestore cache     | Cached reads, queued writes       | 2414362    |
+| Favourites tips/labels             | favourites-data     | StaleWhileRevalidate              | 2416264    |
+| Favourites screen                  | Firestore cache     | Saved copy, reorder/remove queued | 2416264    |
