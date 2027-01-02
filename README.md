@@ -63,3 +63,5 @@ See AI_USAGE.md (each member logs their own entries under their matric).
 | Opening hours & sold out menu data | Firestore cache | Cached reads, queued writes | 2419134 | 
 | Allergen options                | allergen-halal-data                |  StaleWhileRevalidate                            | 2414362           |
 | Allergen & Halal menu data | Firestore cache | Cached reads, queued writes | 2414362 |
+| Favourites tips/labels | favourites-data | StaleWhileRevalidate | 2416264 |
+| Favourites screen | Firestore cache | Saved copy, reorder/remove queued | 2416264 |
